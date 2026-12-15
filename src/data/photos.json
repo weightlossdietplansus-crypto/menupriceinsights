@@ -14,11 +14,11 @@
     "bytes": 94388
   },
   "images/chains/chicken.webp": {
-    "attribution": "Photo: JackFromWisconsin / Wikimedia Commons (CC0)",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Culver%27s_Crispy_Chicken_Sandwich_with_Cheese_curds_01.jpg",
+    "attribution": "Photo: Brian Chan tigerrulezzz / Wikimedia Commons (CC0)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fried_Chicken_(Unsplash).jpg",
     "width": 1200,
     "height": 675,
-    "bytes": 77652
+    "bytes": 83618
   },
   "images/chains/mexican.webp": {
     "attribution": "Photo: Bernard DUPONT / Wikimedia Commons (CC BY-SA 2.0)",
@@ -35,18 +35,18 @@
     "bytes": 43056
   },
   "images/chains/pizza.webp": {
-    "attribution": "Photo: theimpulsivebuy / Wikimedia Commons (CC BY-SA 2.0)",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Red_Baron_Supreme_Pizza_By_The_Slice.jpg",
+    "attribution": "Photo: Horacio Cambeiro / Wikimedia Commons (CC BY-SA 3.0)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Whole_Argentine_pizza_al_molde_with_ham,_onion_and_olives.jpg",
     "width": 1200,
     "height": 675,
-    "bytes": 70592
+    "bytes": 240804
   },
   "images/chains/sandwiches.webp": {
-    "attribution": "Photo: Milk / Wikimedia Commons (CC BY-SA 4.0)",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Montecristo_sandwich_from_Racing%27s_North_Turn.jpg",
+    "attribution": "Photo: Bahnfrend / Wikimedia Commons (CC BY-SA 4.0)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Classic_Club_Sandwich,_D%C3%B4me_East_Fremantle,_2026_(02).jpg",
     "width": 1200,
     "height": 675,
-    "bytes": 112962
+    "bytes": 97990
   },
   "images/chains/asian-bowls.webp": {
     "attribution": "Photo: Geoff Peters from Vancouver, BC, Canada / Wikimedia Commons (CC BY 2.0)",
@@ -56,11 +56,11 @@
     "bytes": 43390
   },
   "images/chains/casual-dining.webp": {
-    "attribution": "Photo: JIP / Wikimedia Commons (CC BY-SA 3.0)",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hot_chicken_wings_at_restaurant_Sports_Academy_in_Helsinki,_Finland.jpg",
+    "attribution": "Photo: Brassluff / Wikimedia Commons (CC0)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Roast_Steak,_Salad,_Pasta_and_Chips.jpg",
     "width": 1200,
     "height": 675,
-    "bytes": 73560
+    "bytes": 93978
   },
   "images/guides/value-meals.webp": {
     "attribution": "Photo: Benreis / Wikimedia Commons (CC BY-SA 3.0)",
@@ -77,25 +77,25 @@
     "bytes": 38268
   },
   "images/guides/delivery.webp": {
-    "attribution": "Photo: Dirk Ingo Franke / Wikimedia Commons (CC BY 3.0)",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Berlin_kreuzberg_pizza_08.09.2013_13-08-26.JPG",
+    "attribution": "Photo: Meanwell Packaging / Wikimedia Commons (CC BY 2.0)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_Takeaway_Bag_being_Delivered_through_a_Car_Window.jpg",
     "width": 1200,
     "height": 675,
-    "bytes": 69756
+    "bytes": 56716
   },
   "images/guides/inflation.webp": {
-    "attribution": "Photo: 毒島みるく / Wikimedia Commons (CC0)",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Carbonara_hamburger_set_meal_of_Matsuya.jpg",
+    "attribution": "Photo: Pattaya Patrol from Pattaya / Wikimedia Commons (CC BY-SA 2.0)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:DSC_9052_a_cheeseburger_with_fries_on_a_paper_plate_(54273125326).jpg",
     "width": 1200,
     "height": 675,
-    "bytes": 93248
+    "bytes": 57942
   },
   "images/guides/coffee.webp": {
-    "attribution": "Photo: Mack Male from Edmonton, AB, Canada / Wikimedia Commons (CC BY-SA 2.0)",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Iced_Coffee_(9606187442).jpg",
+    "attribution": "Photo: Drew Coffman drewcoffman / Wikimedia Commons (CC0)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Two_Hands_Cafe_latte_art_(Unsplash).jpg",
     "width": 1200,
     "height": 675,
-    "bytes": 116612
+    "bytes": 58228
   },
   "images/guides/breakfast.webp": {
     "attribution": "Photo: Robert Loescher / Wikimedia Commons (CC BY-SA 4.0)",
