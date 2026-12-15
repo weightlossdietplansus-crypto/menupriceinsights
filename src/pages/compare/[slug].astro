@@ -1,0 +1,15 @@
+---
+import ArticlePage from '../../components/ArticlePage.astro';
+import { comparisons, type Article } from '../../lib/data';
+import { isWaveActive } from '../../config/rollout';
+
+export function getStaticPaths() {
+  return comparisons
+    .filter((a) => isWaveActive(a.wave))
+    .map((a) => ({ params: { slug: a.slug }, props: { article: a } }));
+}
+interface Props { article: Article }
+const { article } = Astro.props;
+---
+
+<ArticlePage article={article} kind="compare" basePath="/compare/" crumb="Compare" />

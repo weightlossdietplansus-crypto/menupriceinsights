@@ -1,0 +1,15 @@
+---
+import ArticleHub from '../../components/ArticleHub.astro';
+import { activeGuides } from '../../lib/data';
+const articles = activeGuides.filter((g) => g.section === 'best');
+---
+
+<ArticleHub
+  title="Best Value Fast Food Meals 2026 | MenuPriceInsights"
+  heading="Best Value Meals and Rankings"
+  description="Ranked US fast food value guides: best meals under $5, highest protein under $10, and the orders that stretch your dollar furthest."
+  intro="Value rankings built from tracked prices and nutrition across 50 US chains. If you want the most food, protein or satisfaction per dollar in 2026, start here."
+  articles={articles}
+  basePath="/best/"
+  crumb="Value Meals"
+/>

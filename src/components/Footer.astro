@@ -1,0 +1,46 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-harbor text-slate-300 mt-20">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 py-14 grid gap-10 md:grid-cols-4">
+    <div>
+      <p class="font-heading font-extrabold text-white text-lg">MenuPrice<span class="text-crimson">Insights</span></p>
+      <p class="text-sm mt-3 leading-relaxed">Real US restaurant menu prices, nutrition value and delivery markup insights, tracked across 50 major chains.</p>
+    </div>
+    <nav aria-label="Explore">
+      <p class="font-heading font-bold text-white mb-3">Explore</p>
+      <ul class="space-y-2 text-sm">
+        <li><a class="hover:text-white" href="/menus/">Chain Menus</a></li>
+        <li><a class="hover:text-white" href="/best/">Value Meals</a></li>
+        <li><a class="hover:text-white" href="/compare/">Compare Chains</a></li>
+        <li><a class="hover:text-white" href="/insights/">Insights</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Calculators">
+      <p class="font-heading font-bold text-white mb-3">Calculators</p>
+      <ul class="space-y-2 text-sm">
+        <li><a class="hover:text-white" href="/calculators/delivery-markup-calculator/">Delivery Markup Calculator</a></li>
+        <li><a class="hover:text-white" href="/calculators/takeout-order-builder/">Takeout Order Builder</a></li>
+        <li><a class="hover:text-white" href="/calculators/protein-per-dollar-finder/">Protein per Dollar Finder</a></li>
+        <li><a class="hover:text-white" href="/calculators/restaurant-tip-tax-splitter/">Tip and Tax Splitter</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Company">
+      <p class="font-heading font-bold text-white mb-3">Company</p>
+      <ul class="space-y-2 text-sm">
+        <li><a class="hover:text-white" href="/about/">About</a></li>
+        <li><a class="hover:text-white" href="/methodology/">Methodology</a></li>
+        <li><a class="hover:text-white" href="/disclaimer/">Disclaimer</a></li>
+        <li><a class="hover:text-white" href="/privacy-policy/">Privacy Policy</a></li>
+        <li><a class="hover:text-white" href="/contact/">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="border-t border-white/10">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 py-5 text-xs text-slate-400 flex flex-col sm:flex-row gap-2 justify-between">
+      <p>Copyright {year} MenuPriceInsights. Independent informational site, not affiliated with any restaurant chain or delivery platform.</p>
+      <p>Prices are US national baseline estimates and vary by location and franchise operator.</p>
+    </div>
+  </div>
+</footer>

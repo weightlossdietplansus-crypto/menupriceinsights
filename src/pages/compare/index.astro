@@ -1,0 +1,14 @@
+---
+import ArticleHub from '../../components/ArticleHub.astro';
+import { activeComparisons } from '../../lib/data';
+---
+
+<ArticleHub
+  title="Chain vs Chain Price Comparisons 2026 | MenuPriceInsights"
+  heading="Chain vs Chain Price Comparisons"
+  description="Head to head US chain comparisons on combo prices, portions, calories, protein value and delivery markup."
+  intro="Two chains, one honest scorecard. Each comparison lines up combo prices, menu averages, protein value and delivery markup from our tracked dataset, so you can pick the better tray before you order."
+  articles={activeComparisons}
+  basePath="/compare/"
+  crumb="Compare"
+/>

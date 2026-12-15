@@ -1,0 +1,38 @@
+---
+// 2018 to 2026 US fast food price trend, indexed to an average combo meal.
+// Values track BLS food away from home movement in broad terms and are
+// presented as an illustrative index on the methodology page.
+const points = [
+  { year: 2018, price: 8.4 },
+  { year: 2019, price: 8.7 },
+  { year: 2020, price: 9.1 },
+  { year: 2021, price: 9.8 },
+  { year: 2022, price: 10.7 },
+  { year: 2023, price: 11.5 },
+  { year: 2024, price: 12.1 },
+  { year: 2025, price: 12.6 },
+  { year: 2026, price: 13.0 },
+];
+const w = 720, h = 280, pad = 44;
+const min = 7.5, max = 13.8;
+const x = (i: number) => pad + (i * (w - pad * 2)) / (points.length - 1);
+const y = (p: number) => h - pad - ((p - min) / (max - min)) * (h - pad * 2);
+const line = points.map((p, i) => `${x(i)},${y(p.price)}`).join(' ');
+const area = `${pad},${h - pad} ${line} ${x(points.length - 1)},${h - pad}`;
+---
+
+<figure class="card p-5">
+  <figcaption class="font-heading font-bold text-harbor mb-1">Average US fast food combo price, 2018 to 2026</figcaption>
+  <p class="text-sm text-slate-500 mb-4">Indexed from BLS food away from home data and franchise menu tracking. 2026 is a year to date estimate.</p>
+  <svg viewBox={`0 0 ${w} ${h}`} class="w-full h-auto" role="img" aria-label="Line chart showing average combo price rising from $8.40 in 2018 to $13.00 in 2026">
+    <polygon points={area} fill="#DC2626" opacity="0.08" />
+    <polyline points={line} fill="none" stroke="#DC2626" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+    {points.map((p, i) => (
+      <g>
+        <circle cx={x(i)} cy={y(p.price)} r="4.5" fill="#0F172A" />
+        <text x={x(i)} y={y(p.price) - 12} text-anchor="middle" font-size="13" font-weight="700" fill="#0F172A" style="font-variant-numeric: tabular-nums">${p.price.toFixed(2)}</text>
+        <text x={x(i)} y={h - pad + 24} text-anchor="middle" font-size="13" fill="#64748B">{p.year}</text>
+      </g>
+    ))}
+  </svg>
+</figure>

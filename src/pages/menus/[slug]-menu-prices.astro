@@ -1,0 +1,306 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import {
+  chains, itemsForChain, money, categoryImage, attributionFor,
+  breadcrumbSchema, faqSchema, articleSchema, type Chain,
+} from '../../lib/data';
+import { isWaveActive } from '../../config/rollout';
+
+export function getStaticPaths() {
+  return chains
+    .filter((c) => isWaveActive(c.wave))
+    .map((c) => ({ params: { slug: c.slug }, props: { chain: c } }));
+}
+
+interface Props { chain: Chain }
+const { chain } = Astro.props;
+const items = itemsForChain(chain.slug);
+const img = categoryImage[chain.category];
+const attribution = attributionFor(img);
+const under5 = items.filter((i) => i.baselinePriceUsd < 5);
+const bestProtein = [...items].sort((a, b) => b.proteinPerDollar - a.proteinPerDollar)[0];
+const overviewParas = chain.chainOverview.split(/\n\n+/).filter(Boolean);
+
+const faqs = [
+  {
+    question: `How much does a typical ${chain.name} combo cost in 2026?`,
+    answer: `Our US national baseline puts a typical ${chain.name} combo at about ${money(chain.avgComboPriceUsd)}. High cost coastal states run roughly 12 percent higher, while Midwest and Southern locations often come in a few percent lower. Franchise operators set many of their own prices, so check the ${chain.rewardsAppName} app for your nearest store.`,
+  },
+  {
+    question: `Does ${chain.name} charge more on DoorDash and Uber Eats?`,
+    answer: `Yes. We estimate ${chain.name} menu prices run about ${chain.doorDashMarkupPct} percent higher on DoorDash and ${chain.uberEatsMarkupPct} percent higher on Uber Eats than at the counter, before service fees, delivery fees, tax and tip. Pickup through the ${chain.rewardsAppName} app avoids the markup entirely.`,
+  },
+  {
+    question: `What is the best protein value at ${chain.name}?`,
+    answer: bestProtein
+      ? `The ${bestProtein.itemName} leads our tracked menu at about ${bestProtein.proteinPerDollar.toFixed(1)} grams of protein per dollar, with ${bestProtein.proteinGrams} grams of protein and ${bestProtein.calories} calories for roughly ${money(bestProtein.baselinePriceUsd)}. Sort the table above by protein per dollar to see the full ranking.`
+      : `Sort the menu table by protein per dollar to see the strongest value items at ${chain.name}.`,
+  },
+  {
+    question: `Are there ${chain.name} items under $5?`,
+    answer: under5.length
+      ? `Yes, we track ${under5.length} items under $5 at baseline prices, including ${under5.slice(0, 3).map((i) => i.itemName).join(', ')}. Use the Under $5 filter on the menu table to see them all.`
+      : `Very little on the ${chain.name} menu sits under $5 at baseline prices in 2026. App deals and bundles are usually the better route to a cheap order.`,
+  },
+  {
+    question: `How do I save money at ${chain.name}?`,
+    answer: `${chain.topValueDealSummary} Ordering pickup in the ${chain.rewardsAppName} app also keeps you at counter prices and earns rewards, while delivery orders usually earn nothing and carry the markup described above.`,
+  },
+];
+
+const url = `https://menupriceinsights.com/menus/${chain.slug}-menu-prices/`;
+const schema = [
+  articleSchema(`${chain.name} Menu and Prices (2026 US Guide and Nutrition)`, `Full ${chain.name} menu with 2026 baseline prices, calories, protein and delivery markup.`, url),
+  faqSchema(faqs),
+  breadcrumbSchema([
+    { name: 'Home', url: 'https://menupriceinsights.com/' },
+    { name: 'Chain Menus', url: 'https://menupriceinsights.com/menus/' },
+    { name: chain.name, url },
+  ]),
+];
+---
+
+<BaseLayout
+  title={`${chain.name} Menu & Prices (2026 US Guide & Nutrition) | MenuPriceInsights`}
+  description={`${chain.name} full menu with 2026 baseline prices, calories, protein per dollar, regional price tiers and DoorDash vs Uber Eats markup.`}
+  schema={schema}
+  ogImage={img}
+>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 pt-10">
+    <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Chain Menus', href: '/menus/' }, { name: chain.name }]} />
+    <div class="grid lg:grid-cols-5 gap-8 items-start">
+      <div class="lg:col-span-3">
+        <span class="badge-value">{chain.category}</span>
+        <h1 class="text-4xl font-extrabold mt-4 leading-tight">{chain.name} Menu &amp; Prices (2026 US Guide &amp; Nutrition)</h1>
+        <div class="flex flex-wrap gap-6 mt-6 num">
+          <div>
+            <p class="text-xs text-slate-500 font-semibold">Typical combo</p>
+            <p class="font-heading font-extrabold text-harbor text-2xl">{money(chain.avgComboPriceUsd)}</p>
+          </div>
+          <div>
+            <p class="text-xs text-slate-500 font-semibold">DoorDash markup</p>
+            <p class="font-heading font-extrabold text-amberwarm text-2xl">{chain.doorDashMarkupPct}%</p>
+          </div>
+          <div>
+            <p class="text-xs text-slate-500 font-semibold">Uber Eats markup</p>
+            <p class="font-heading font-extrabold text-amberwarm text-2xl">{chain.uberEatsMarkupPct}%</p>
+          </div>
+          <div>
+            <p class="text-xs text-slate-500 font-semibold">Items tracked</p>
+            <p class="font-heading font-extrabold text-harbor text-2xl">{items.length}</p>
+          </div>
+        </div>
+      </div>
+      <div class="lg:col-span-2">
+        <img src={img} alt={`${chain.category} food photography`} width="1200" height="675" loading="lazy" class="rounded-2xl shadow-lg border border-slate-200 w-full h-auto object-cover" />
+        {attribution && <p class="text-xs text-slate-400 mt-2">{attribution}</p>}
+      </div>
+    </div>
+
+    <div class="card p-5 mt-10" id="menu-tools" data-dd={chain.doorDashMarkupPct} data-ue={chain.uberEatsMarkupPct}>
+      <div class="grid md:grid-cols-2 gap-5">
+        <label class="block">
+          <span class="text-sm font-semibold text-harbor">Regional US Price Tier</span>
+          <select id="tier-select" class="mt-1.5 w-full rounded-xl border border-cardborder px-3 py-2.5 bg-white">
+            <option value="1">US National Baseline (1.00x)</option>
+            <option value="1.12">High-Cost Coastal: CA / NY / WA / MA (+12%)</option>
+            <option value="0.97">Midwest (-3%)</option>
+            <option value="0.96">South / Sunbelt (-4%)</option>
+          </select>
+        </label>
+        <div>
+          <span class="text-sm font-semibold text-harbor">Order Channel</span>
+          <div class="flex gap-2 mt-1.5" id="channel-toggle">
+            <button data-channel="pickup" class="channel-btn rounded-xl px-3.5 py-2.5 text-sm font-semibold bg-harbor text-white">In-Store / App Pickup</button>
+            <button data-channel="doordash" class="channel-btn rounded-xl px-3.5 py-2.5 text-sm font-semibold bg-white border border-cardborder text-harbor">DoorDash Est.</button>
+            <button data-channel="ubereats" class="channel-btn rounded-xl px-3.5 py-2.5 text-sm font-semibold bg-white border border-cardborder text-harbor">Uber Eats Est.</button>
+          </div>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 mt-5" id="menu-filters">
+        <button data-filter="all" class="menu-pill rounded-full px-4 py-1.5 text-sm font-semibold bg-crimson text-white">All Items</button>
+        <button data-filter="under-5" class="menu-pill rounded-full px-4 py-1.5 text-sm font-semibold bg-white border border-cardborder text-harbor">Under $5</button>
+        <button data-filter="high-protein" class="menu-pill rounded-full px-4 py-1.5 text-sm font-semibold bg-white border border-cardborder text-harbor">High Protein (30g+)</button>
+        <button data-filter="breakfast" class="menu-pill rounded-full px-4 py-1.5 text-sm font-semibold bg-white border border-cardborder text-harbor">Breakfast</button>
+        <button data-filter="combos" class="menu-pill rounded-full px-4 py-1.5 text-sm font-semibold bg-white border border-cardborder text-harbor">Combos</button>
+        <input id="menu-search" type="search" placeholder="Search the menu" class="ml-auto rounded-xl border border-cardborder px-3.5 py-2 text-sm w-56" />
+      </div>
+    </div>
+
+    <div class="card overflow-x-auto mt-5">
+      <table class="data min-w-[760px]" id="menu-table">
+        <thead>
+          <tr>
+            <th><button class="sort-btn font-heading font-bold" data-sort="name">Item</button></th>
+            <th>Section</th>
+            <th><button class="sort-btn font-heading font-bold" data-sort="price">Price</button></th>
+            <th><button class="sort-btn font-heading font-bold" data-sort="calories">Calories</button></th>
+            <th><button class="sort-btn font-heading font-bold" data-sort="protein">Protein (g)</button></th>
+            <th><button class="sort-btn font-heading font-bold" data-sort="ppd">Protein / $1</button></th>
+            <th>Tags</th>
+          </tr>
+        </thead>
+        <tbody>
+          {items.map((item) => (
+            <tr
+              data-name={item.itemName.toLowerCase()}
+              data-price={item.baselinePriceUsd}
+              data-calories={item.calories}
+              data-protein={item.proteinGrams}
+              data-section={item.section}
+              data-tags={item.tags.join(' ')}
+            >
+              <td class="font-semibold text-harbor">{item.itemName}</td>
+              <td class="text-slate-500">{item.section}</td>
+              <td class="price-cell font-semibold">{money(item.baselinePriceUsd)}</td>
+              <td>{item.calories}</td>
+              <td>{item.proteinGrams}g</td>
+              <td class="ppd-cell text-value font-semibold">{item.proteinPerDollar.toFixed(1)}g</td>
+              <td>
+                <span class="flex flex-wrap gap-1">
+                  {item.baselinePriceUsd < 5 && <span class="badge-value">Under $5</span>}
+                  {item.proteinGrams >= 30 && <span class="badge-value">High Protein</span>}
+                  {item.tags.includes('value-bundle') && <span class="badge-amber">Value Bundle</span>}
+                </span>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="text-sm text-slate-500 mt-3">
+      US restaurant prices vary by state, city and franchise operator. Figures above are national baseline
+      estimates for 2026, adjusted live by the regional tier and order channel you select. Delivery channel
+      prices show estimated menu markup only, before fees, tax and tip.
+    </p>
+
+    <div class="grid md:grid-cols-2 gap-5 mt-10">
+      <div class="card p-6" style="background:#ECFDF5">
+        <h2 class="text-xl font-extrabold">Rewards App and Value Hack</h2>
+        <p class="mt-3 text-slate-700">
+          Order through <strong>{chain.rewardsAppName}</strong> for pickup and you pay counter prices while
+          earning rewards on every order. {chain.topValueDealSummary}
+        </p>
+        <p class="mt-3 text-slate-700">
+          Pair the app with the Under $5 and High Protein filters above and you can build a filling order for
+          noticeably less than the average combo, without hunting for coupon codes that may not exist.
+        </p>
+      </div>
+      <div class="card p-6" style="background:#FEF3C7">
+        <h2 class="text-xl font-extrabold">Delivery Markup Summary</h2>
+        <p class="mt-3 text-slate-700 num">
+          {chain.name} menu prices run an estimated {chain.doorDashMarkupPct}% higher on DoorDash and
+          {chain.uberEatsMarkupPct}% higher on Uber Eats than at the counter. On a $24.50 order that markup
+          alone adds roughly {money(24.5 * chain.doorDashMarkupPct / 100)} to
+          {money(24.5 * chain.uberEatsMarkupPct / 100)} before service fees, delivery fees, tax and tip.
+        </p>
+        <a href={`/calculators/delivery-markup-calculator/?chain=${chain.slug}&subtotal=24.50`} class="btn-crimson mt-4 text-sm">
+          Run my order through the calculator
+        </a>
+      </div>
+    </div>
+
+    <AdSlot id={`chain-${chain.slug}`} />
+
+    <div class="prose-body mt-12">
+      <h2>About {chain.name} pricing in 2026</h2>
+      {overviewParas.map((p) => <p>{p}</p>)}
+    </div>
+
+    <FaqSection faqs={faqs} heading={`${chain.name} price and nutrition FAQs`} />
+  </div>
+</BaseLayout>
+
+<script>
+  const tools = document.getElementById('menu-tools');
+  const tierSel = document.getElementById('tier-select') as HTMLSelectElement | null;
+  const search = document.getElementById('menu-search') as HTMLInputElement | null;
+  const rows = Array.from(document.querySelectorAll<HTMLTableRowElement>('#menu-table tbody tr'));
+  let channel = 'pickup';
+  let filter = 'all';
+  let sortKey = '';
+  let sortDir = 1;
+
+  const markupFor = () => {
+    if (!tools) return 0;
+    if (channel === 'doordash') return Number(tools.dataset.dd || 0) / 100;
+    if (channel === 'ubereats') return Number(tools.dataset.ue || 0) / 100;
+    return 0;
+  };
+
+  function render() {
+    const tier = Number(tierSel?.value || 1);
+    const markup = markupFor();
+    const q = (search?.value || '').toLowerCase();
+    const visible: HTMLTableRowElement[] = [];
+    rows.forEach((row) => {
+      const base = Number(row.dataset.price || 0);
+      const price = base * tier * (1 + markup);
+      const priceCell = row.querySelector('.price-cell');
+      if (priceCell) priceCell.textContent = '$' + price.toFixed(2);
+      const ppdCell = row.querySelector('.ppd-cell');
+      if (ppdCell) ppdCell.textContent = (Number(row.dataset.protein || 0) / price).toFixed(1) + 'g';
+      row.dataset.currentPrice = String(price);
+      const tags = row.dataset.tags || '';
+      let show = true;
+      if (filter === 'under-5') show = price < 5;
+      else if (filter === 'high-protein') show = Number(row.dataset.protein || 0) >= 30;
+      else if (filter === 'breakfast') show = row.dataset.section === 'Breakfast' || tags.includes('breakfast');
+      else if (filter === 'combos') show = row.dataset.section === 'Combos & Meals';
+      if (q && !(row.dataset.name || '').includes(q)) show = false;
+      row.style.display = show ? '' : 'none';
+      if (show) visible.push(row);
+    });
+    if (sortKey) {
+      const val = (row: HTMLTableRowElement) => {
+        if (sortKey === 'name') return row.dataset.name || '';
+        if (sortKey === 'price') return Number(row.dataset.currentPrice || 0);
+        if (sortKey === 'calories') return Number(row.dataset.calories || 0);
+        if (sortKey === 'protein') return Number(row.dataset.protein || 0);
+        if (sortKey === 'ppd') return Number(row.dataset.protein || 0) / Number(row.dataset.currentPrice || 1);
+        return 0;
+      };
+      visible.sort((a, b) => {
+        const va = val(a), vb = val(b);
+        return (typeof va === 'string' ? va.localeCompare(vb as string) : (va as number) - (vb as number)) * sortDir;
+      });
+      const tbody = document.querySelector('#menu-table tbody');
+      visible.forEach((row) => tbody?.appendChild(row));
+    }
+  }
+
+  tierSel?.addEventListener('change', render);
+  search?.addEventListener('input', render);
+  document.querySelectorAll<HTMLButtonElement>('.channel-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      channel = btn.dataset.channel || 'pickup';
+      document.querySelectorAll('.channel-btn').forEach((b) => {
+        b.className = 'channel-btn rounded-xl px-3.5 py-2.5 text-sm font-semibold bg-white border border-cardborder text-harbor';
+      });
+      btn.className = 'channel-btn rounded-xl px-3.5 py-2.5 text-sm font-semibold bg-harbor text-white';
+      render();
+    });
+  });
+  document.querySelectorAll<HTMLButtonElement>('.menu-pill').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      filter = btn.dataset.filter || 'all';
+      document.querySelectorAll('.menu-pill').forEach((b) => {
+        b.className = 'menu-pill rounded-full px-4 py-1.5 text-sm font-semibold bg-white border border-cardborder text-harbor';
+      });
+      btn.className = 'menu-pill rounded-full px-4 py-1.5 text-sm font-semibold bg-crimson text-white';
+      render();
+    });
+  });
+  document.querySelectorAll<HTMLButtonElement>('.sort-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const key = btn.dataset.sort || '';
+      if (sortKey === key) sortDir *= -1;
+      else { sortKey = key; sortDir = key === 'ppd' || key === 'protein' ? -1 : 1; }
+      render();
+    });
+  });
+  render();
+</script>

@@ -1,0 +1,26 @@
+---
+import { menuItems, chainBySlug } from '../lib/data';
+interface Props { limit?: number; title?: string }
+const { limit = 8, title = 'Most protein per dollar right now' } = Astro.props;
+const top = [...menuItems].sort((a, b) => b.proteinPerDollar - a.proteinPerDollar).slice(0, limit);
+const max = top[0]?.proteinPerDollar || 1;
+---
+
+<figure class="card p-5">
+  <figcaption class="font-heading font-bold text-harbor mb-4">{title}</figcaption>
+  <div class="space-y-3">
+    {top.map((item) => (
+      <div>
+        <div class="flex justify-between gap-3 text-sm mb-1">
+          <span class="font-medium text-harbor">{item.itemName} <span class="text-slate-500">({chainBySlug(item.chainSlug)?.name})</span></span>
+          <span class="num font-bold text-value shrink-0">{item.proteinPerDollar.toFixed(1)}g per $1</span>
+        </div>
+        <svg viewBox="0 0 100 3" preserveAspectRatio="none" class="w-full h-2.5" aria-hidden="true">
+          <rect width="100" height="3" rx="1.5" fill="#ECFDF5" />
+          <rect width={String(Math.max(4, (item.proteinPerDollar / max) * 100))} height="3" rx="1.5" fill="#047857" />
+        </svg>
+      </div>
+    ))}
+  </div>
+  <p class="text-xs text-slate-500 mt-4">Baseline US prices. Run the full leaderboard in our <a class="text-crimson underline" href="/calculators/protein-per-dollar-finder/">protein per dollar finder</a>.</p>
+</figure>

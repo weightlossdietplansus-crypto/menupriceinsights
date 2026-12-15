@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { breadcrumbSchema } from '../../lib/data';
+
+const calculators = [
+  { slug: 'delivery-markup-calculator', name: 'DoorDash and Uber Eats Markup vs Pickup Calculator', blurb: 'Compare the true delivered total against pickup for any of 50 chains, with menu markup, fees, tax and tip broken out.' },
+  { slug: 'takeout-order-builder', name: 'Takeout Order and Calorie Protein Budget Builder', blurb: 'Add real menu items, set a budget, and watch price, calories and protein update live.' },
+  { slug: 'protein-per-dollar-finder', name: 'Protein per Dollar and Calorie per Dollar Leaderboard', blurb: 'Every tracked item ranked by grams of protein and calories per dollar, filterable by price, category and chain.' },
+  { slug: 'restaurant-tip-tax-splitter', name: 'Restaurant Tip and State Sales Tax Bill Splitter', blurb: 'Pick your state, set the tip, split between up to 12 people and get exact per person totals.' },
+];
+const schema = [breadcrumbSchema([
+  { name: 'Home', url: 'https://menupriceinsights.com/' },
+  { name: 'Calculators', url: 'https://menupriceinsights.com/calculators/' },
+])];
+---
+
+<BaseLayout
+  title="Free Dining and Delivery Markup Calculators | MenuPriceInsights"
+  description="Four free calculators: delivery markup vs pickup, takeout order builder, protein per dollar leaderboard, and tip and tax bill splitter."
+  schema={schema}
+>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 pt-10">
+    <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Calculators' }]} />
+    <h1 class="text-4xl font-extrabold">Dining and Markup Calculators</h1>
+    <p class="text-lg text-slate-600 mt-4 max-w-3xl">
+      Free tools built on our tracked dataset of 50 US chains and 800 plus menu items. No sign up, no
+      guesswork, just the math behind your order.
+    </p>
+    <div class="grid sm:grid-cols-2 gap-5 mt-10">
+      {calculators.map((calc) => (
+        <a href={`/calculators/${calc.slug}/`} class="card p-6 hover:shadow-md transition-shadow block">
+          <h2 class="font-extrabold text-xl leading-snug">{calc.name}</h2>
+          <p class="text-slate-600 mt-2">{calc.blurb}</p>
+          <span class="inline-block mt-4 font-heading font-bold text-crimson">Open calculator</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

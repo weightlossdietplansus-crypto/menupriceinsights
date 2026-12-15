@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import FaqSection from './FaqSection.astro';
+import AdSlot from './AdSlot.astro';
+import calculatorGuides from '../data/calculatorGuides.json';
+import { breadcrumbSchema, faqSchema } from '../lib/data';
+
+interface Props { slug: string }
+const { slug } = Astro.props;
+const guide = (calculatorGuides as Record<string, any>)[slug] || {
+  title: slug,
+  summary: '',
+  guideSections: [],
+  faqs: [],
+};
+const url = `https://menupriceinsights.com/calculators/${slug}/`;
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: guide.title,
+    url,
+    applicationCategory: 'FinanceApplication',
+    operatingSystem: 'Web',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+  faqSchema(guide.faqs || []),
+  breadcrumbSchema([
+    { name: 'Home', url: 'https://menupriceinsights.com/' },
+    { name: 'Calculators', url: 'https://menupriceinsights.com/calculators/' },
+    { name: guide.title, url },
+  ]),
+];
+---
+
+<BaseLayout title={`${guide.title} | MenuPriceInsights`} description={guide.summary} schema={schema}>
+  <div class="mx-auto max-w-5xl px-4 sm:px-6 pt-10">
+    <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Calculators', href: '/calculators/' }, { name: guide.title }]} />
+    <h1 class="text-4xl font-extrabold leading-tight">{guide.title}</h1>
+    <p class="text-lg text-slate-600 mt-4 max-w-3xl">{guide.summary}</p>
+
+    <div class="mt-8">
+      <slot />
+    </div>
+
+    <AdSlot id={`calc-${slug}`} />
+
+    <div class="prose-body mt-14">
+      {(guide.guideSections || []).map((section: any) => (
+        <>
+          <h2>{section.heading}</h2>
+          {(section.paragraphs || []).map((p: string) => <p>{p}</p>)}
+        </>
+      ))}
+    </div>
+
+    <FaqSection faqs={guide.faqs || []} />
+  </div>
+</BaseLayout>

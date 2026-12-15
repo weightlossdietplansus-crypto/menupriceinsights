@@ -1,0 +1,15 @@
+---
+import ArticleHub from '../../components/ArticleHub.astro';
+import { activeGuides } from '../../lib/data';
+const articles = activeGuides.filter((g) => g.section === 'insights');
+---
+
+<ArticleHub
+  title="US Menu Price Insights and Studies 2026 | MenuPriceInsights"
+  heading="Price Insights and Studies"
+  description="Data studies on US fast food inflation, delivery app markup, state by state prices and where menu value is heading in 2026."
+  intro="Original studies from our tracked menu dataset, benchmarked against USDA Economic Research Service and BLS food away from home data. This is where the numbers behind the menu board get explained."
+  articles={articles}
+  basePath="/insights/"
+  crumb="Insights"
+/>

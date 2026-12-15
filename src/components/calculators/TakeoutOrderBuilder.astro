@@ -1,0 +1,160 @@
+---
+import chainsData from "../../data/chains.json";
+import menuItemsData from "../../data/menuItems.json";
+
+interface Chain {
+  slug: string;
+  name: string;
+  category: string;
+}
+
+interface MenuItem {
+  id: string;
+  chainSlug: string;
+  itemName: string;
+  section: string;
+  baselinePriceUsd: number;
+  calories: number;
+  proteinGrams: number;
+  tags: string[];
+}
+
+const chains = (chainsData as Chain[])
+  .slice()
+  .sort((a, b) => a.name.localeCompare(b.name));
+const items = menuItemsData as MenuItem[];
+const fallbackChain: Chain = { slug: "sample-chain", name: "Sample chain", category: "Restaurant" };
+const defaultChain =
+  chains.find((chain) => items.some((item) => item.chainSlug === chain.slug)) ??
+  chains[0] ??
+  fallbackChain;
+const selectChains = chains.length > 0 ? chains : [fallbackChain];
+const budget = 15;
+const money = (value: number) => "$" + value.toFixed(2);
+
+const defaultItems = items
+  .filter((item) => item.chainSlug === defaultChain.slug)
+  .slice()
+  .sort((a, b) => a.section.localeCompare(b.section) || a.baselinePriceUsd - b.baselinePriceUsd);
+
+const clientData = {
+  chains: selectChains.map((chain) => ({
+    slug: chain.slug,
+    name: chain.name,
+    category: chain.category,
+  })),
+  items: items.map((item) => ({
+    id: String(item.id),
+    chainSlug: item.chainSlug,
+    itemName: item.itemName,
+    section: item.section,
+    baselinePriceUsd: item.baselinePriceUsd,
+    calories: item.calories,
+    proteinGrams: item.proteinGrams,
+    tags: item.tags ?? [],
+  })),
+};
+---
+
+<section id="takeout-order-builder" class="font-body text-harbor">
+  <div class="bg-white rounded-2xl border border-cardborder shadow-sm p-5 sm:p-7">
+    <div class="grid gap-4 sm:grid-cols-2 mb-6">
+      <div>
+        <label for="tb-chain" class="block font-heading font-semibold text-sm mb-1.5">Restaurant chain</label>
+        <select id="tb-chain" data-tb-chain class="w-full rounded-xl border border-cardborder bg-alabaster px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-crimson">
+          {selectChains.map((chain) => (
+            <option value={chain.slug} selected={chain.slug === defaultChain.slug}>{chain.name}</option>
+          ))}
+        </select>
+      </div>
+      <div>
+        <label for="tb-budget" class="block font-heading font-semibold text-sm mb-1.5">Your budget</label>
+        <select id="tb-budget" data-tb-budget class="w-full rounded-xl border border-cardborder bg-alabaster px-3.5 py-2.5 text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-crimson">
+          <option value="10">$10</option>
+          <option value="15" selected>$15</option>
+          <option value="25">$25</option>
+          <option value="40">$40</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid gap-6 lg:grid-cols-5">
+      <div class="lg:col-span-3">
+        <h3 class="font-heading font-bold text-base mb-2">Menu items</h3>
+        <div data-tb-items class="rounded-2xl border border-cardborder overflow-y-auto max-h-[560px] bg-white">
+          {defaultItems.length === 0 ? (
+            <p class="px-4 py-6 text-sm text-slate-500">No menu items are listed for this chain yet. Try another chain.</p>
+          ) : (
+            defaultItems.map((item) => (
+              <div class="flex items-center justify-between gap-3 px-4 py-3 border-b border-cardborder last:border-b-0">
+                <div class="min-w-0">
+                  <p class="font-heading font-semibold text-harbor text-sm leading-snug">{item.itemName}</p>
+                  <p class="text-xs text-slate-500 mt-0.5">
+                    {item.section} &middot; <span class="tabular-nums">{Math.round(item.calories || 0).toLocaleString("en-US")} cal</span> &middot; <span class="tabular-nums">{Math.round(item.proteinGrams || 0)}g protein</span>
+                  </p>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                  <span class="font-heading font-bold text-harbor tabular-nums">{money(item.baselinePriceUsd || 0)}</span>
+                  <button type="button" data-tb-add={String(item.id)} class="rounded-full bg-crimson hover:bg-crimson-hover text-white text-sm font-semibold px-3.5 py-1.5 transition-colors">+ Add</button>
+                </div>
+              </div>
+            ))
+          )}
+        </div>
+        <p class="text-xs text-slate-500 mt-3 leading-relaxed">
+          Prices are baseline menu prices before tax. Your local store may charge more or less, and combo upgrades, extras and drinks can move the register total, so leave a little headroom under your budget.
+        </p>
+      </div>
+
+      <div class="lg:col-span-2">
+        <h3 class="font-heading font-bold text-base mb-2">Your order</h3>
+        <div data-tb-budget-panel class="bg-mint border border-mint-border rounded-2xl px-5 py-4 mb-4">
+          <div class="flex items-baseline justify-between gap-3">
+            <p class="text-sm font-medium">Budget <span class="tabular-nums font-heading font-bold" data-tb-budget-label>{money(budget)}</span></p>
+            <p class="font-heading text-xl font-extrabold tabular-nums text-value" data-tb-remaining>{money(budget)} left</p>
+          </div>
+          <div class="mt-3 h-2.5 rounded-full bg-white overflow-hidden" aria-hidden="true">
+            <div data-tb-progress class="h-full rounded-full bg-value transition-all" style="width: 0%"></div>
+          </div>
+          <p class="text-xs text-slate-600 mt-2" data-tb-remaining-note>Add an item to start building your order.</p>
+        </div>
+
+        <p data-tb-empty class="text-sm text-slate-500 rounded-2xl border border-dashed border-cardborder px-4 py-6 text-center">
+          Your cart is empty. Tap + Add next to any item and your totals will update right here.
+        </p>
+        <div data-tb-cart></div>
+
+        <dl class="grid grid-cols-2 gap-3 mt-5">
+          <div class="rounded-2xl border border-cardborder bg-alabaster p-4">
+            <dt class="text-xs font-semibold uppercase tracking-wide text-slate-500">Total price</dt>
+            <dd class="font-heading text-2xl font-extrabold tabular-nums mt-1" data-tb-total-price>$0.00</dd>
+          </div>
+          <div class="rounded-2xl border border-cardborder bg-alabaster p-4">
+            <dt class="text-xs font-semibold uppercase tracking-wide text-slate-500">Items</dt>
+            <dd class="font-heading text-2xl font-extrabold tabular-nums mt-1" data-tb-total-count>0</dd>
+          </div>
+          <div class="rounded-2xl border border-cardborder bg-alabaster p-4">
+            <dt class="text-xs font-semibold uppercase tracking-wide text-slate-500">Calories</dt>
+            <dd class="font-heading text-2xl font-extrabold tabular-nums mt-1" data-tb-total-calories>0 cal</dd>
+          </div>
+          <div class="rounded-2xl border border-cardborder bg-alabaster p-4">
+            <dt class="text-xs font-semibold uppercase tracking-wide text-slate-500">Protein</dt>
+            <dd class="font-heading text-2xl font-extrabold tabular-nums mt-1" data-tb-total-protein>0g</dd>
+          </div>
+        </dl>
+
+        <div class="flex flex-wrap gap-3 mt-5">
+          <button type="button" data-tb-copy class="rounded-full bg-crimson hover:bg-crimson-hover text-white font-heading font-semibold text-sm px-5 py-2.5 transition-colors">Copy Results</button>
+          <button type="button" data-tb-reset class="rounded-full border border-cardborder bg-white hover:border-harbor font-heading font-semibold text-sm px-5 py-2.5 transition-colors">Reset</button>
+        </div>
+        <p data-tb-status class="text-sm text-value font-medium mt-2" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+  <script type="application/json" data-tb-data set:html={JSON.stringify(clientData)}></script>
+</section>
+
+<script>
+  import { initTakeoutOrderBuilder } from "../../scripts/calculators/takeoutBuilder.ts";
+  initTakeoutOrderBuilder();
+</script>

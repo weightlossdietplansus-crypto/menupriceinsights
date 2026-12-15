@@ -1,0 +1,107 @@
+{
+  "images/hero/american-burger-fries.webp": {
+    "attribution": "Photo: Christo / Wikimedia Commons (CC BY-SA 4.0)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:McDonald%27s,_nachos_cheeseburger.jpg",
+    "width": 1600,
+    "height": 900,
+    "bytes": 143424
+  },
+  "images/chains/burgers.webp": {
+    "attribution": "Photo: Len Rizzi (photographer) / Wikimedia Commons (Public domain)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:NCI_Visuals_Food_Hamburger.jpg",
+    "width": 1200,
+    "height": 675,
+    "bytes": 94388
+  },
+  "images/chains/chicken.webp": {
+    "attribution": "Photo: JackFromWisconsin / Wikimedia Commons (CC0)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Culver%27s_Crispy_Chicken_Sandwich_with_Cheese_curds_01.jpg",
+    "width": 1200,
+    "height": 675,
+    "bytes": 77652
+  },
+  "images/chains/mexican.webp": {
+    "attribution": "Photo: Bernard DUPONT / Wikimedia Commons (CC BY-SA 2.0)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tacos_de_Pok_Chuk_and_Chicken_Fajitas_-_Wayan%27e,_M%C3%A9rida,_Yucat%C3%A1n.jpg",
+    "width": 1200,
+    "height": 675,
+    "bytes": 93038
+  },
+  "images/chains/coffee-bakery.webp": {
+    "attribution": "Photo: Tony Webster / Wikimedia Commons (CC BY 2.0)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Iced_Coffee_in_Glass_-_Sunshine_Coffee_-_Laramie_Cafe_(53838344552).jpg",
+    "width": 1200,
+    "height": 675,
+    "bytes": 43056
+  },
+  "images/chains/pizza.webp": {
+    "attribution": "Photo: theimpulsivebuy / Wikimedia Commons (CC BY-SA 2.0)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Red_Baron_Supreme_Pizza_By_The_Slice.jpg",
+    "width": 1200,
+    "height": 675,
+    "bytes": 70592
+  },
+  "images/chains/sandwiches.webp": {
+    "attribution": "Photo: Milk / Wikimedia Commons (CC BY-SA 4.0)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Montecristo_sandwich_from_Racing%27s_North_Turn.jpg",
+    "width": 1200,
+    "height": 675,
+    "bytes": 112962
+  },
+  "images/chains/asian-bowls.webp": {
+    "attribution": "Photo: Geoff Peters from Vancouver, BC, Canada / Wikimedia Commons (CC BY 2.0)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yangtze_River_Noodle_Bowl_(3312909227).jpg",
+    "width": 1200,
+    "height": 675,
+    "bytes": 43390
+  },
+  "images/chains/casual-dining.webp": {
+    "attribution": "Photo: JIP / Wikimedia Commons (CC BY-SA 3.0)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hot_chicken_wings_at_restaurant_Sports_Academy_in_Helsinki,_Finland.jpg",
+    "width": 1200,
+    "height": 675,
+    "bytes": 73560
+  },
+  "images/guides/value-meals.webp": {
+    "attribution": "Photo: Benreis / Wikimedia Commons (CC BY-SA 3.0)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cheeseburger_and_steak_fries_at_Rentier-Burger.jpg",
+    "width": 1200,
+    "height": 675,
+    "bytes": 70116
+  },
+  "images/guides/protein.webp": {
+    "attribution": "Photo: PattayaPatrol / Wikimedia Commons (CC BY-SA 4.0)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:DSC_7112_A_plate_of_grilled_chicken_Caesar_salad_on_a_table_set_for_dinner_with_glasses_of_red_wine_and_soft_candlelight_in_the_background.jpg",
+    "width": 1200,
+    "height": 675,
+    "bytes": 38268
+  },
+  "images/guides/delivery.webp": {
+    "attribution": "Photo: Dirk Ingo Franke / Wikimedia Commons (CC BY 3.0)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Berlin_kreuzberg_pizza_08.09.2013_13-08-26.JPG",
+    "width": 1200,
+    "height": 675,
+    "bytes": 69756
+  },
+  "images/guides/inflation.webp": {
+    "attribution": "Photo: 毒島みるく / Wikimedia Commons (CC0)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Carbonara_hamburger_set_meal_of_Matsuya.jpg",
+    "width": 1200,
+    "height": 675,
+    "bytes": 93248
+  },
+  "images/guides/coffee.webp": {
+    "attribution": "Photo: Mack Male from Edmonton, AB, Canada / Wikimedia Commons (CC BY-SA 2.0)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Iced_Coffee_(9606187442).jpg",
+    "width": 1200,
+    "height": 675,
+    "bytes": 116612
+  },
+  "images/guides/breakfast.webp": {
+    "attribution": "Photo: Robert Loescher / Wikimedia Commons (CC BY-SA 4.0)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Egg_and_Cheese_breakfast_sandwich_on_rye_bread.jpg",
+    "width": 1200,
+    "height": 675,
+    "bytes": 71254
+  }
+}

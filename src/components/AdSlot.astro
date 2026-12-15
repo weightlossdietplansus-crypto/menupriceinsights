@@ -1,0 +1,9 @@
+---
+import { site } from '../config/site';
+interface Props { id: string; height?: string }
+const { id, height = '250px' } = Astro.props;
+---
+
+{site.enableAds && (
+  <div id={id} class="ad-slot" style={`min-height:${height}`} aria-hidden="true"></div>
+)}

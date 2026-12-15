@@ -1,0 +1,43 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  schema?: Record<string, unknown>[];
+  ogImage?: string;
+}
+const { title, description, schema = [], ogImage } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+const siteUrl = 'https://menupriceinsights.com/';
+
+const baseSchema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'MenuPriceInsights',
+    url: siteUrl,
+    description:
+      'Independent US restaurant menu pricing, nutrition value and delivery markup intelligence.',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'MenuPriceInsights',
+    url: siteUrl,
+  },
+];
+const allSchema = [...baseSchema, ...schema];
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="MenuPriceInsights" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+{ogImage && <meta property="og:image" content={new URL(ogImage, Astro.site).toString()} />}
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+{allSchema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}

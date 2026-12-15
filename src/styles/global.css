@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; }
+body {
+  @apply bg-alabaster text-slate-800 font-body antialiased;
+  font-size: 17px;
+  line-height: 1.7;
+}
+h1, h2, h3, h4 { @apply font-heading text-harbor; }
+.prose-body { max-width: 72ch; }
+.prose-body p { margin-bottom: 1.1em; }
+.prose-body h2 { font-size: 1.65rem; font-weight: 800; margin: 1.6em 0 0.6em; line-height: 1.25; }
+.prose-body h3 { font-size: 1.25rem; font-weight: 700; margin: 1.4em 0 0.5em; }
+.prose-body ul { list-style: disc; padding-left: 1.4em; margin-bottom: 1.1em; }
+.prose-body li { margin-bottom: 0.4em; }
+.prose-body a { @apply text-crimson underline decoration-crimson/40 underline-offset-2; }
+.num { font-variant-numeric: tabular-nums; }
+table.data { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+table.data th { @apply font-heading text-harbor text-left text-sm; padding: 0.65rem 0.8rem; border-bottom: 2px solid #E2E8F0; white-space: nowrap; }
+table.data td { padding: 0.6rem 0.8rem; border-bottom: 1px solid #E2E8F0; font-size: 0.95rem; }
+table.data tbody tr:hover { background: #F8FAFC; }
+.badge-value { @apply inline-flex items-center rounded-full bg-mint text-value border border-mint-border px-2.5 py-0.5 text-xs font-semibold; }
+.badge-amber { @apply inline-flex items-center rounded-full text-amberwarm px-2.5 py-0.5 text-xs font-semibold; background: #FEF3C7; }
+.btn-crimson { @apply inline-flex items-center justify-center rounded-xl bg-crimson text-white font-heading font-bold px-5 py-3 transition-colors; }
+.btn-crimson:hover { background: #B91C1C; }
+.card { @apply bg-white rounded-2xl border border-cardborder shadow-sm; }
+input, select { font-variant-numeric: tabular-nums; }

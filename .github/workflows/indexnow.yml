@@ -1,0 +1,36 @@
+name: IndexNow delta submission
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      submit_all:
+        description: Submit all URLs (initial launch)
+        type: boolean
+        default: false
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Wait for Cloudflare Pages deployment
+        run: sleep 90
+      - name: Install and build
+        run: |
+          npm ci
+          npm run build
+        env:
+          PUBLIC_ACTIVE_WAVE: ${{ vars.PUBLIC_ACTIVE_WAVE || '1' }}
+      - name: Submit delta URLs to IndexNow
+        run: |
+          if [ "${{ inputs.submit_all }}" = "true" ]; then
+            node scripts/submit-indexnow.mjs --all
+          else
+            node scripts/submit-indexnow.mjs
+          fi

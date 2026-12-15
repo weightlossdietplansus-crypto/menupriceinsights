@@ -1,0 +1,149 @@
+---
+import stateTaxData from "../../data/stateTax.json";
+
+interface StateTaxRate {
+  code: string;
+  name: string;
+  stateRate: number;
+  avgLocalRate: number;
+  combinedRate: number;
+}
+
+const states = stateTaxData as StateTaxRate[];
+const defaultState = states.find((state) => state.code === "CA") ?? states[0];
+const subtotal = 42.5;
+const split = 4;
+const tipPct = 18;
+const taxRatePct = defaultState ? defaultState.combinedRate : 8.5;
+const tax = subtotal * (taxRatePct / 100);
+const tip = subtotal * (tipPct / 100);
+const grandTotal = subtotal + tax + tip;
+const perPerson = grandTotal / split;
+const money = (value: number) => "$" + value.toFixed(2);
+const splitOptions = Array.from({ length: 12 }, (unused, index) => index + 1);
+---
+
+<section id="restaurant-tip-tax-splitter" class="font-body text-harbor">
+  <div class="bg-white rounded-2xl border border-cardborder shadow-sm p-5 sm:p-7">
+    <div class="grid gap-6 lg:grid-cols-5">
+      <div class="lg:col-span-2 space-y-4">
+        <div>
+          <label for="tt-state" class="block font-heading font-semibold text-sm mb-1.5">State</label>
+          <select id="tt-state" data-tt-state class="w-full rounded-xl border border-cardborder bg-alabaster px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-crimson">
+            {states.map((state) => (
+              <option value={state.code} selected={defaultState && state.code === defaultState.code}>
+                {state.name} ({state.combinedRate.toFixed(2)}% avg combined)
+              </option>
+            ))}
+          </select>
+          <p data-tt-state-note class="text-xs text-slate-500 mt-1.5 leading-relaxed">
+            {defaultState && (
+              <>
+                {defaultState.name} averages about <span class="tabular-nums">{defaultState.combinedRate.toFixed(2)}%</span> combined (<span class="tabular-nums">{defaultState.stateRate.toFixed(2)}%</span> state plus <span class="tabular-nums">{defaultState.avgLocalRate.toFixed(2)}%</span> average local). Your city rate may differ, so edit the tax box if you know it.
+              </>
+            )}
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="tt-subtotal" class="block font-heading font-semibold text-sm mb-1.5">Subtotal ($)</label>
+            <input id="tt-subtotal" data-tt-subtotal type="number" min="0" step="0.01" value={subtotal.toFixed(2)} class="w-full rounded-xl border border-cardborder bg-alabaster px-3.5 py-2.5 text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-crimson" />
+          </div>
+          <div>
+            <label for="tt-tax" class="block font-heading font-semibold text-sm mb-1.5">Tax rate (%)</label>
+            <input id="tt-tax" data-tt-tax type="number" min="0" step="0.01" value={taxRatePct.toFixed(2)} class="w-full rounded-xl border border-cardborder bg-alabaster px-3.5 py-2.5 text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-crimson" />
+          </div>
+          <div>
+            <label for="tt-split" class="block font-heading font-semibold text-sm mb-1.5">Split between</label>
+            <select id="tt-split" data-tt-split class="w-full rounded-xl border border-cardborder bg-alabaster px-3.5 py-2.5 text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-crimson">
+              {splitOptions.map((count) => (
+                <option value={count} selected={count === split}>{count} {count === 1 ? "person" : "people"}</option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label for="tt-tip" class="block font-heading font-semibold text-sm mb-1.5">Tip</label>
+            <select id="tt-tip" data-tt-tip class="w-full rounded-xl border border-cardborder bg-alabaster px-3.5 py-2.5 text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-crimson">
+              <option value="15">15%</option>
+              <option value="18" selected>18%</option>
+              <option value="20">20%</option>
+              <option value="25">25%</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <p class="font-heading font-semibold text-sm mb-1.5" id="tt-basis-label">Tip figured on</p>
+          <div class="inline-flex rounded-full border border-cardborder overflow-hidden" role="group" aria-labelledby="tt-basis-label">
+            <button type="button" data-tt-basis="pre" aria-pressed="true" class="bg-harbor text-white font-heading font-semibold text-sm px-4 py-2.5 transition-colors">Pre-tax subtotal</button>
+            <button type="button" data-tt-basis="post" aria-pressed="false" class="bg-white text-harbor font-heading font-semibold text-sm px-4 py-2.5 transition-colors">Post-tax total</button>
+          </div>
+          <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">
+            Most diners tip on the pre-tax subtotal, and that is the default here. Plenty of people tip on the full post-tax amount instead, which is a little more generous. Either way, the split below shows exactly where the money goes.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-3 pt-1">
+          <button type="button" data-tt-copy class="rounded-full bg-crimson hover:bg-crimson-hover text-white font-heading font-semibold text-sm px-5 py-2.5 transition-colors">Copy Results</button>
+          <button type="button" data-tt-reset class="rounded-full border border-cardborder bg-white hover:border-harbor font-heading font-semibold text-sm px-5 py-2.5 transition-colors">Reset</button>
+        </div>
+        <p data-tt-status class="text-sm text-value font-medium" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="lg:col-span-3 space-y-5">
+        <div class="bg-mint border border-mint-border rounded-2xl px-5 py-5 text-center">
+          <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Each person pays</p>
+          <p class="font-heading text-4xl sm:text-5xl font-extrabold tabular-nums text-value mt-1" data-tt-per-person>{money(perPerson)}</p>
+          <p class="text-sm text-slate-600 mt-2" data-tt-split-note>
+            Split evenly across {split} people. Rounded cents can leave the group a penny or two off, so one person may need to cover the difference.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-cardborder overflow-hidden">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="bg-alabaster border-b border-cardborder text-left">
+                <th scope="col" class="px-4 py-3 font-heading font-semibold">Charge</th>
+                <th scope="col" class="px-4 py-3 font-heading font-semibold text-right">Whole check</th>
+                <th scope="col" class="px-4 py-3 font-heading font-semibold text-right">Per person</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-b border-cardborder">
+                <td class="px-4 py-3">Subtotal</td>
+                <td class="px-4 py-3 text-right tabular-nums" data-tt-subtotal-out>{money(subtotal)}</td>
+                <td class="px-4 py-3 text-right tabular-nums" data-tt-per-subtotal>{money(subtotal / split)}</td>
+              </tr>
+              <tr class="border-b border-cardborder">
+                <td class="px-4 py-3" data-tt-tax-label>Tax at {taxRatePct.toFixed(2)}%</td>
+                <td class="px-4 py-3 text-right tabular-nums" data-tt-tax-out>{money(tax)}</td>
+                <td class="px-4 py-3 text-right tabular-nums" data-tt-per-tax>{money(tax / split)}</td>
+              </tr>
+              <tr class="border-b border-cardborder">
+                <td class="px-4 py-3" data-tt-tip-label>Tip at {tipPct}% on the pre-tax subtotal</td>
+                <td class="px-4 py-3 text-right tabular-nums" data-tt-tip-out>{money(tip)}</td>
+                <td class="px-4 py-3 text-right tabular-nums" data-tt-per-tip>{money(tip / split)}</td>
+              </tr>
+              <tr class="bg-alabaster font-heading font-bold">
+                <td class="px-4 py-3">Grand total</td>
+                <td class="px-4 py-3 text-right tabular-nums" data-tt-grand-total>{money(grandTotal)}</td>
+                <td class="px-4 py-3 text-right tabular-nums" data-tt-per-person>{money(perPerson)}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="text-xs text-slate-500 leading-relaxed">
+          State figures blend the state rate with an average local rate, so they are a starting point rather than a promise about your receipt. Some cities add restaurant taxes on top, and a few states tax prepared food differently from groceries. If your receipt shows a different rate, type it into the tax box and the split updates at once.
+        </p>
+      </div>
+    </div>
+  </div>
+  <script type="application/json" data-tt-data set:html={JSON.stringify(states)}></script>
+</section>
+
+<script>
+  import { initTipTaxSplitter } from "../../scripts/calculators/tipTaxSplitter.ts";
+  initTipTaxSplitter();
+</script>

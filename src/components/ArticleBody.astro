@@ -1,0 +1,169 @@
+---
+import { chainBySlug, itemsForChain, money, avgMarkup, type Article, type Chain } from '../lib/data';
+import ProteinBars from './ProteinBars.astro';
+import InflationChart from './InflationChart.astro';
+
+interface Props { article: Article; kind: 'compare' | 'guide' }
+const { article, kind } = Astro.props;
+const articleChains = article.chainSlugs.map(chainBySlug).filter(Boolean) as Chain[];
+const introParas = article.intro.split(/\n\n+/).filter(Boolean);
+
+const chainStats = articleChains.map((c) => {
+  const items = itemsForChain(c.slug);
+  const under5 = items.filter((i) => i.baselinePriceUsd < 5);
+  const bestProtein = [...items].sort((a, b) => b.proteinPerDollar - a.proteinPerDollar)[0];
+  const cheapest = [...items].sort((a, b) => a.baselinePriceUsd - b.baselinePriceUsd)[0];
+  const avgItem = items.length ? items.reduce((s, i) => s + i.baselinePriceUsd, 0) / items.length : 0;
+  const avgCal = items.length ? items.reduce((s, i) => s + i.calories, 0) / items.length : 0;
+  return { chain: c, items, under5, bestProtein, cheapest, avgItem, avgCal };
+});
+
+const sortedByCombo = [...articleChains].sort((a, b) => a.avgComboPriceUsd - b.avgComboPriceUsd);
+const sortedByMarkup = [...articleChains].sort((a, b) => avgMarkup(a) - avgMarkup(b));
+const cheapestChain = sortedByCombo[0];
+const priciestChain = sortedByCombo[sortedByCombo.length - 1];
+const lowestMarkup = sortedByMarkup[0];
+const comboGap = priciestChain && cheapestChain ? priciestChain.avgComboPriceUsd - cheapestChain.avgComboPriceUsd : 0;
+const showInflation = article.slug.includes('inflation') || article.slug.includes('state');
+const showProtein = article.slug.includes('protein') || kind === 'guide';
+---
+
+<div class="prose-body">
+  {introParas.map((p) => <p>{p}</p>)}
+
+  <h2>The numbers side by side</h2>
+  <p>
+    Start with the baseline. The table below uses our US national baseline estimates for 2026, the same
+    figures behind every chain menu page on this site. Your local menu board will differ, sometimes by a
+    lot, because franchise operators set many of their own prices and coastal cities run well above the
+    national line. Treat these numbers as the fairest apples to apples comparison you can make before you
+    open an app, then check the rewards app price for your nearest store before you order.
+  </p>
+</div>
+
+<div class="card overflow-x-auto my-6">
+  <table class="data min-w-[640px]">
+    <thead>
+      <tr>
+        <th>Chain</th><th>Avg combo</th><th>DoorDash markup</th><th>Uber Eats markup</th>
+        <th>Items under $5</th><th>Rewards app</th>
+      </tr>
+    </thead>
+    <tbody>
+      {chainStats.map(({ chain, under5 }) => (
+        <tr>
+          <td class="font-semibold text-harbor">{chain.name}</td>
+          <td>{money(chain.avgComboPriceUsd)}</td>
+          <td>{chain.doorDashMarkupPct}%</td>
+          <td>{chain.uberEatsMarkupPct}%</td>
+          <td>{under5.length} tracked</td>
+          <td>{chain.rewardsAppName}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<div class="prose-body">
+  <h2>What a typical order really costs</h2>
+  {cheapestChain && priciestChain && (
+    <p>
+      On combo price alone, {cheapestChain.name} comes in lowest here at about {money(cheapestChain.avgComboPriceUsd)},
+      while {priciestChain.name} sits at about {money(priciestChain.avgComboPriceUsd)}. That gap of roughly
+      {money(comboGap)} sounds small on a single lunch, but it compounds fast. Order twice a week and you are
+      looking at more than {money(comboGap * 104)} a year, before tax, tip or any delivery fees enter the picture.
+      Families feel it even harder, because a four person order multiplies the difference before anyone has
+      picked a drink. If price is your main filter, the cheapest combo is not always the cheapest meal though.
+      Portion size, included sides and whether a drink comes bundled all change what lands on the tray, which
+      is why we track individual item prices and nutrition alongside the combo averages.
+    </p>
+  )}
+  {chainStats.map(({ chain, avgItem, cheapest, under5 }) => (
+    <p>
+      At {chain.name}, the average tracked menu item runs about {money(avgItem)}, and the cheapest way in is the
+      {cheapest ? ` ${cheapest.itemName} at around ${money(cheapest.baselinePriceUsd)}` : ' value menu'}.
+      {under5.length > 0
+        ? ` We currently track ${under5.length} items under $5 there, including ${under5.slice(0, 3).map((i) => i.itemName).join(', ')}, so a sub five dollar order is still realistic if you skip the combo upsell and order water.`
+        : ' There is very little left under $5 on this menu, so value hunters should lean on app deals and bundles instead of hunting the value board.'}
+      {' '}{chain.topValueDealSummary}
+    </p>
+  ))}
+
+  <h2>Nutrition and protein value</h2>
+  <p>
+    Price only tells half the story. A cheap meal that leaves you hungry in an hour is not much of a deal,
+    and a pricier bowl that covers half your daily protein can be money well spent. That is why every item
+    in our dataset carries calories, protein grams and two value scores: grams of protein per dollar and
+    calories per dollar. The first score favors lean, filling orders. The second favors pure energy per
+    dollar, which matters for big appetites and tight budgets alike.
+  </p>
+  {chainStats.filter((s) => s.bestProtein).map(({ chain, bestProtein, avgCal }) => (
+    <p>
+      The strongest protein value at {chain.name} is the {bestProtein.itemName}, at about
+      {money(bestProtein.baselinePriceUsd)} for {bestProtein.proteinGrams} grams of protein and
+      {bestProtein.calories} calories. That works out to roughly {bestProtein.proteinPerDollar.toFixed(1)} grams
+      of protein per dollar, comfortably ahead of the typical fast food entree. For context, the average
+      tracked item at {chain.name} lands near {Math.round(avgCal)} calories, so building an order around one
+      high protein anchor and one lighter side usually beats ordering a full combo on both cost and macros.
+    </p>
+  ))}
+</div>
+
+{showProtein && <div class="my-8"><ProteinBars /></div>}
+
+<div class="prose-body">
+  <h2>The delivery markup problem</h2>
+  <p>
+    Delivery is where good value goes to die. Most chains list higher menu prices inside DoorDash and Uber
+    Eats than they charge at the counter or in their own app, and that markup lands before service fees,
+    delivery fees, tax and tip. A 15 percent menu markup on a $24.50 family order adds about $3.70 before
+    a single fee, and the fees then stack on top of the inflated subtotal. Pickup flips the math entirely,
+    because you pay counter prices and skip most of the fee stack.
+  </p>
+  {lowestMarkup && (
+    <p>
+      Among the chains in this {kind === 'compare' ? 'matchup' : 'guide'}, {lowestMarkup.name} keeps delivery
+      pricing closest to the counter, at roughly {lowestMarkup.doorDashMarkupPct} percent on DoorDash and
+      {lowestMarkup.uberEatsMarkupPct} percent on Uber Eats. Even so, a typical order still costs noticeably
+      more delivered than picked up once fees and tip are added. Run your exact order through our
+      <a href="/calculators/delivery-markup-calculator/"> delivery markup calculator</a> before you tap order,
+      and compare the pickup total honestly. On most weeknights the savings cover the drive several times over.
+    </p>
+  )}
+  <p>
+    There is a second, quieter cost too. Rewards points and app exclusive deals usually only apply when you
+    order direct, so delivery orders often earn nothing toward free food. Over a year of weekly orders that
+    can mean several free entrees left on the table. If you do order delivery, stack the deck: pick the
+    platform with the lower markup for that chain, watch for pickup discounts inside the delivery apps, and
+    keep the subtotal lean by ordering drinks and desserts at home.
+  </p>
+
+  <h2>How to order smarter in 2026</h2>
+  <ul>
+    <li>Order pickup in the chain app whenever you can. You get counter prices, rewards points and app only deals in one move.</li>
+    <li>Anchor the order with one high protein item, then fill the tray with a value side instead of upgrading the whole combo.</li>
+    <li>Check the under $5 filter on each chain menu page before you default to a combo. Two value items often beat one combo on price and protein.</li>
+    <li>Compare DoorDash and Uber Eats markups for the same chain. The gap between platforms can be five points or more on the same menu.</li>
+    <li>Skip bottled drinks and desserts in delivery orders. They carry some of the steepest markups on the menu.</li>
+  </ul>
+  <p>
+    Regional pricing matters more than most people expect. Our chain pages include a regional tier selector
+    that adjusts every price for high cost coastal states, the Midwest and the South, because a combo that
+    costs $11 in Ohio can run $13 or more in coastal California. If you travel for work or you are comparing
+    chains for a household budget, run the numbers at your local tier rather than the national baseline.
+  </p>
+</div>
+
+{showInflation && <div class="my-8"><InflationChart /></div>}
+
+<div class="prose-body">
+  <h2>The bottom line</h2>
+  <p>{article.verdict}</p>
+  <p>
+    Prices move often, and franchise locations can differ from the baseline figures used here. Check the
+    chain app for your store before you order, and use our calculators to sanity check delivery totals,
+    protein value and split bills. We refresh the dataset as menus change, and our
+    <a href="/methodology/"> methodology page</a> explains exactly how baseline prices, regional tiers and
+    delivery markups are estimated.
+  </p>
+</div>

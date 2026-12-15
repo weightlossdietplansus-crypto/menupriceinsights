@@ -1,0 +1,46 @@
+---
+import { site } from '../config/site';
+const path = Astro.url.pathname;
+---
+
+<header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-cardborder">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 flex items-center justify-between h-[68px]">
+    <a href="/" class="flex items-center gap-2.5 shrink-0" aria-label="MenuPriceInsights home">
+      <svg width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <path d="M11 4v9M7.5 4v6a3.5 3.5 0 0 0 7 0V4M11 13v23" stroke="#DC2626" stroke-width="3" stroke-linecap="round"/>
+        <path d="M20 34V22M27 34V15M34 34V8" stroke="#0F172A" stroke-width="4" stroke-linecap="round"/>
+        <path d="M19 17l7-6 6-4" stroke="#DC2626" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="font-heading font-extrabold text-harbor text-lg leading-none">MenuPrice<span class="text-crimson">Insights</span></span>
+    </a>
+    <nav class="hidden lg:flex items-center gap-7" aria-label="Main">
+      {site.nav.map((item) => (
+        <a href={item.href} class:list={['font-heading font-semibold text-[15px] hover:text-crimson transition-colors', path.startsWith(item.href) ? 'text-crimson' : 'text-harbor']}>
+          {item.label}
+        </a>
+      ))}
+    </nav>
+    <div class="flex items-center gap-3">
+      <a href="/calculators/delivery-markup-calculator/" class="btn-crimson hidden sm:inline-flex !px-4 !py-2.5 text-sm">Delivery Markup Calc</a>
+      <button id="mobile-menu-button" class="lg:hidden p-2 text-harbor" aria-label="Open menu" aria-expanded="false">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div id="mobile-menu" class="hidden lg:hidden border-t border-cardborder bg-white">
+    <nav class="px-4 py-3 flex flex-col" aria-label="Mobile">
+      {site.nav.map((item) => (
+        <a href={item.href} class="py-2.5 font-heading font-semibold text-harbor border-b border-cardborder/60 last:border-0">{item.label}</a>
+      ))}
+      <a href="/calculators/delivery-markup-calculator/" class="btn-crimson mt-3 mb-2 text-sm">Delivery Markup Calc</a>
+    </nav>
+  </div>
+</header>
+<script>
+  const btn = document.getElementById('mobile-menu-button');
+  const menu = document.getElementById('mobile-menu');
+  btn?.addEventListener('click', () => {
+    const open = menu?.classList.toggle('hidden') === false;
+    btn.setAttribute('aria-expanded', String(open));
+  });
+</script>

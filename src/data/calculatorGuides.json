@@ -1,0 +1,286 @@
+{
+  "delivery-markup-calculator": {
+    "title": "Delivery Markup Calculator: Pickup vs DoorDash vs Uber Eats",
+    "summary": "See what delivery really adds to your order. Compare pickup, DoorDash and Uber Eats totals with menu markups, service fees, delivery fees, tax and tip.",
+    "guideSections": [
+      {
+        "heading": "Why the same meal costs more in an app",
+        "paragraphs": [
+          "Open a delivery app and the burger you bought last week for nine dollars might be listed at eleven or twelve. That gap is the menu markup, and it's the single biggest reason delivery totals feel so much higher than the receipt you get at the counter. Restaurants often raise app prices to help cover the commission the platform charges them, and some chains set one markup for DoorDash and a different one for Uber Eats. Because the markup sits inside the item price, it's easy to miss. You only notice it when the checkout total lands well above what you expected.",
+          "The markup also quietly inflates everything else. Tax is figured on the higher marked up subtotal, the service fee is a percentage of that subtotal, and if you tip as a percentage, your tip grows too. So a twenty five percent markup on a twenty four dollar order doesn't just add six dollars. It adds six dollars plus extra tax, a bigger service fee and a bigger tip on top. That stacking effect is exactly what this calculator is built to show, line by line, so you can see where each extra dollar goes before you commit."
+        ]
+      },
+      {
+        "heading": "The four charges hiding inside a delivery total",
+        "paragraphs": [
+          "A delivery checkout usually has four layers. First comes the marked up food subtotal, which is your menu total after the app price increase. Second is the service fee, which we estimate at about eleven percent on DoorDash and fifteen percent on Uber Eats, each with a sensible cap so a huge family order doesn't produce an absurd fee. Third is the delivery fee, which depends mostly on distance. Fourth comes tax and tip. None of these charges is hidden in a legal sense, since the apps do list them, but they are scattered across the checkout screen and hard to compare at a glance.",
+          "Pickup strips most of that away. You pay the regular menu price plus tax, and any counter tip is up to you. That's why the pickup bar in the chart is almost always the shortest, and why the gap widens as your subtotal grows. On a small solo order the delivery premium might be five or six dollars, which many people happily pay for the convenience. On a sixty dollar family order, the same percentages can add twenty dollars or more. Seeing the dollar gap, not just the percentage, helps you decide whether tonight is a delivery night or a quick drive night."
+        ]
+      },
+      {
+        "heading": "How to use this calculator in about thirty seconds",
+        "paragraphs": [
+          "Start by picking your chain from the list. The calculator loads that chain's typical DoorDash and Uber Eats markups from our menu price database, so you don't have to guess. Next, type in the subtotal you would pay at the counter, before tax. If you aren't sure, add up the items from the chain menu page or use a recent receipt. Then set your distance from the restaurant, choose a tip level, and adjust the tax rate if your city runs higher or lower than the eight point five percent default. Every number updates as you type.",
+          "The three cards break each total into food, service fee, delivery fee, tax and tip, and the bar chart gives you the quick visual. Pay attention to the verdict line at the top, which names the cheaper delivery option and states the premium over pickup in both dollars and percent. If your store's app prices look different from our markup estimate, just edit the markup boxes. Maybe your local franchise marks up less, or a promotion is running. The calculator is a planning tool, so matching it to the prices on your phone makes the comparison far more useful.",
+          "One more trick is to run the numbers for your most common order and save the result. Most households order the same handful of meals on repeat, so a single check tells you the going rate for your usual Friday night. If the delivery premium on that order is nine dollars and you order twice a month, that's over two hundred dollars a year for the same food. Seeing it as an annual figure often changes the decision more than any single checkout total does, and it makes the occasional delivery night feel like a deliberate treat."
+        ]
+      },
+      {
+        "heading": "When delivery is still worth paying for",
+        "paragraphs": [
+          "None of this means delivery is a bad deal. It means delivery is a service with a real price, and you get to decide when that price is fair. If you're home with a sick kid, working late, short on gas, or facing a forty minute round trip in traffic, paying eight extra dollars to have dinner arrive at your door can be money well spent. The mistake is paying the premium by default, several times a week, without ever seeing it totaled up. Small premiums repeated often are how a modest takeout habit turns into a few hundred dollars a month.",
+          "It also helps to think about what your time is worth on a given night, honestly. Driving to pick up food isn't free either. There's fuel, wear on the car, and the twenty or thirty minutes you spend going there and back. On a relaxed Saturday that trip costs you almost nothing, and pickup wins easily. On a deadline night, the same trip might be the most expensive part of the meal. The calculator can't value your evening for you, but it can make sure the trade is one you're choosing with open eyes."
+        ]
+      },
+      {
+        "heading": "Five ways to cut the delivery premium",
+        "paragraphs": [
+          "First, order pickup through the chain's own app when you can. Many chains charge regular menu prices there, and rewards points stack up faster than they do through a third party. Second, compare both delivery apps before you order, since markups and fees differ by chain and the cheaper option flips more often than people expect. Third, keep the order at a nearby store, because delivery fees step up with distance and a closer location can save a couple of dollars on its own. Fourth, watch for fee waivers or pickup offers inside the chain app, which are usually worth more than a small percentage off a marked up subtotal.",
+          "Fifth, be deliberate about order size. Because so many charges are percentages, adding extra items to a delivery order costs more than adding the same items at the counter. If you're ordering for a group, one larger pickup run often beats two separate delivery orders by a wide margin. And if you do order delivery, consider tipping in a flat dollar amount that feels fair for the trip rather than a percentage of an inflated subtotal. Your driver did the same drive either way, and a fair flat tip keeps the total predictable without shortchanging anyone."
+        ]
+      },
+      {
+        "heading": "A quick reality check before you tap order",
+        "paragraphs": [
+          "Treat these totals as estimates, not quotes. App prices, service fees and delivery fees change by store, time of day, demand and the offers attached to your account. A surge period or a far away driver can push a delivery fee above our distance based estimate, while a promotion can pull it below. Tax rules vary too, since some cities add restaurant taxes on top of the standard sales tax. That's why the markup, tax and tip fields are all editable. A ten second adjustment based on what your app actually shows will get you very close to the real checkout figure.",
+          "The habit worth building is simple. Before you place a delivery order, glance at the premium over pickup and ask whether the convenience is worth that many dollars tonight. Sometimes the answer is an easy yes, and you should order without guilt. Sometimes the gap is bigger than you realized, and a short drive or a chain app pickup order saves real money. Either way, you're making the call instead of the checkout screen making it for you, and over a year of takeout that awareness adds up to a noticeable amount."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Why are DoorDash and Uber Eats prices higher than menu prices?",
+        "answer": "Most chains raise item prices inside delivery apps to help cover the commission the platform charges the restaurant. The increase varies by chain and by app, which is why this calculator loads a different markup for each one. Because tax, service fees and percentage tips are figured on the higher subtotal, the final gap ends up larger than the markup alone suggests."
+      },
+      {
+        "question": "How accurate are the service fee estimates?",
+        "answer": "They are planning estimates based on typical rates, about eleven percent for DoorDash and fifteen percent for Uber Eats, each capped so large orders stay realistic. Your actual fee can differ by store, demand and account offers. If your app shows a different fee at checkout, trust the app for that order and use the calculator to compare the overall pattern across pickup and both platforms."
+      },
+      {
+        "question": "Should I tip on the marked up subtotal?",
+        "answer": "That's your call. Percentage tips inside the apps are calculated on the marked up subtotal, so they run higher than the same percentage at the counter. Many people prefer a flat dollar tip that reflects the distance and effort of the delivery instead. Either approach is fine as long as the driver is paid fairly for the trip they actually made to your door."
+      },
+      {
+        "question": "Does ordering pickup in the chain app really save money?",
+        "answer": "Usually, yes. Chain apps typically charge regular menu prices for pickup, skip the service and delivery fees, and let you earn rewards points on the order. The trade is your time and the drive. For a nearby store, the savings on a typical family order can reach fifteen to twenty five dollars compared with delivery, which is why pickup is the baseline in this comparison."
+      },
+      {
+        "question": "Why does distance change the delivery fee?",
+        "answer": "Delivery fees generally step up the farther the driver has to travel, so a store two miles away costs less to deliver from than one eight miles away. Our estimate uses distance tiers that mirror common fee patterns. Choosing the closest location of the same chain is one of the easiest ways to trim a delivery total without changing what you order at all."
+      }
+    ]
+  },
+  "takeout-order-builder": {
+    "title": "Takeout Order Builder: Build a Meal That Fits Your Budget",
+    "summary": "Build a takeout order item by item and watch price, calories and protein update live against a ten, fifteen, twenty five or forty dollar budget.",
+    "guideSections": [
+      {
+        "heading": "Decide the budget before you open the menu",
+        "paragraphs": [
+          "Most takeout overspending happens in the first thirty seconds. You open the app hungry, a combo catches your eye, you add fries because they are only a little more, then a drink, then maybe a dessert for later. None of those choices feels big on its own, but together they turn a planned twelve dollar lunch into a nineteen dollar one. Setting a budget before you look at the menu flips the process. The number comes first, and every item has to earn its place inside it. That small shift is the whole idea behind this builder.",
+          "Pick a budget that matches the occasion. Ten dollars is a tight solo lunch, fifteen covers most single meals with a side or drink, twenty five works for a hungry person or a light meal for two, and forty is family territory. There's no right answer, and the budget isn't a moral judgment. It's simply the amount you decided this meal is worth before hunger started negotiating. Once it's set, the remaining balance at the top of your order keeps score honestly while you build, so there are no surprises at the register."
+        ]
+      },
+      {
+        "heading": "How the builder works",
+        "paragraphs": [
+          "Choose a chain and the full item list for that menu loads with baseline prices, calories and protein for every item. Tap the add button to put something in your cart, and use the plus and minus controls to change quantities or remove an item entirely. Your totals update instantly: total price, item count, calories and protein, plus how much of your budget is left. While you're inside the budget the panel stays green. Cross the line and it turns amber and tells you exactly how far over you're, which makes it easy to swap one item instead of starting over.",
+          "Try building the same meal two ways. Put together your usual order first and note the total, then rebuild it with one change, like a smaller side, a value menu item, or water instead of soda. People are often surprised how little they give up to save three or four dollars. Because prices here are baseline menu prices before tax, leave a little headroom for your local store and for tax at the register. If your build lands right at the edge of the budget, it will probably land a bit over it in real life."
+        ]
+      },
+      {
+        "heading": "Reading calories and protein alongside price",
+        "paragraphs": [
+          "Price is only one part of value. Two orders can cost the same fifteen dollars while delivering very different amounts of food. The calorie and protein totals help you spot that difference. If you're trying to stay full until dinner, an order with forty grams of protein will usually carry you further than a snack heavy order with fifteen. If you're watching calories, seeing the running total while you build is far easier than adding up nutrition PDFs after the fact. Neither number is good or bad on its own. They just describe what your money bought.",
+          "A useful habit is to compare builds at the same budget. At fifteen dollars, one combination might deliver nine hundred calories and fifty grams of protein, while another delivers thirteen hundred calories and twenty five grams. Depending on your day, either could be the right pick. After a long run, the bigger meal might be exactly what you want. Before an afternoon of meetings, the higher protein option might keep you sharper. The builder makes that trade visible before you order, instead of leaving you to guess from item names and photos.",
+          "It's also worth saving a build that works. When you land on an order that fits your budget and leaves you satisfied, copy the results and keep them in your notes app. Next time you're hungry and indecisive, you can reorder the proven combination in seconds instead of browsing the whole menu and drifting over budget. A small rotation of three or four saved builds, one for each chain you visit often, removes most of the temptation. Decision fatigue is real at the end of a long day, and a ready made order protects both your budget and your evening."
+        ]
+      },
+      {
+        "heading": "Where takeout budgets usually leak",
+        "paragraphs": [
+          "Drinks are the classic leak. A large soda or sweet tea can add three dollars and a few hundred calories, and it rarely feels like part of the meal when you're ordering. Sides are the second leak, especially when a combo quietly upgrades them. Desserts and extra sauces look tiny on the menu board, but a dollar here and eighty cents there add up across a family order. None of these items is forbidden. The point is to choose them on purpose. If the shake is the best part of the meal for you, keep it and trim somewhere you care about less.",
+          "Combos deserve a second look too. A combo feels like a deal because it bundles items together, but it only saves money if you actually wanted everything in the bundle. If you would happily skip the fries, ordering the sandwich on its own often costs less than the combo price. The builder makes this easy to test, since you can add the combo items separately and compare. Value menu items work the same way. Two smaller items sometimes deliver more protein per dollar than one premium sandwich, and building both versions takes about ten seconds."
+        ]
+      },
+      {
+        "heading": "Building for two people or a family",
+        "paragraphs": [
+          "The twenty five and forty dollar budgets are where this tool earns its keep for households. Family orders are where small additions multiply, because every person adds a drink, every kid wants a side, and suddenly a planned thirty dollar dinner is forty six. Build the whole order here first, with quantities, and you'll see the real total before anyone is standing at a counter. If it runs over, the fix is usually painless: share a large side instead of ordering two, drop one drink, or swap a premium item for a value one.",
+          "Sharing is the quiet budget hero of takeout. Large fries, family size sides and multi item bundles often cost far less per person than individual portions. Add the shared version to your cart and compare it with separate sides for everyone. You'll often find the shared route saves several dollars and cuts total calories too, since there's simply less food sitting in front of each person. Leftovers count as well. An order that covers lunch tomorrow is really two meals, so a slightly bigger build can be the cheaper choice across the week."
+        ]
+      },
+      {
+        "heading": "A few honest limits to keep in mind",
+        "paragraphs": [
+          "Baseline prices are a starting point, not a promise. Menu prices vary by city and even by store, and airport or stadium locations can run far higher than the prices shown here. Tax isn't included in the builder total, and neither are delivery fees or tips if you order through an app. Think of the budget as covering the food itself, and keep a small cushion for everything else. If your local store charges a dollar more per item, your real total will drift above the build, so aim to finish a little under your budget rather than exactly on it.",
+          "Nutrition figures have limits too. Calories and protein reflect standard recipes, and your actual order may differ if you add cheese, swap sauces or ask for extra of anything. Use the totals as a guide for comparing builds, not as a laboratory measurement. With those caveats in mind, the routine is simple: set the budget, build the meal, check the balance, and adjust one item at a time until the order fits. It takes less than a minute, and it turns takeout from an impulse into a plan you chose."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Are the prices in the builder the same as my local store?",
+        "answer": "Not always. The builder uses baseline menu prices gathered across locations, and your store may charge more or less depending on the city and the franchise. Treat the total as a close planning figure, leave a little room under your budget for tax and local differences, and check the chain app for exact pricing before you head out or place the order."
+      },
+      {
+        "question": "What budget should I pick for one person?",
+        "answer": "Ten dollars suits a tight value lunch, while fifteen dollars covers most solo meals with a side or a drink at current menu prices. If you're ordering a premium item or a larger combo, twenty five dollars gives you breathing room. The right budget is the one you set before looking at the menu, based on what this meal is worth to you today."
+      },
+      {
+        "question": "Why does my total not include tax?",
+        "answer": "Tax rates vary widely by state and city, so the builder focuses on the food subtotal that you control item by item. As a rough guide, add your local sales tax rate on top of the build total, often somewhere between five and ten percent. Keeping your build a dollar or two under budget usually covers the tax without any stress at the register."
+      },
+      {
+        "question": "Can I use the builder for a family order?",
+        "answer": "Yes, and that's where it helps most. Choose the forty dollar budget, add items with quantities for everyone, and watch the remaining balance as you go. Shared sides and family bundles often cost less per person than individual portions. If the order runs over, swapping one premium item or one drink usually brings it back in line without anyone feeling shortchanged."
+      },
+      {
+        "question": "What if my order goes over budget?",
+        "answer": "The budget panel turns amber and shows exactly how far over you're, so you can fix it with one swap instead of starting again. Try a smaller side, a value menu item, or water instead of soda, then check the new total. Going slightly over now and then is fine too. The point is noticing it before you pay, not after."
+      }
+    ]
+  },
+  "protein-per-dollar-finder": {
+    "title": "Protein Per Dollar Finder: The Best Value Menu Items Ranked",
+    "summary": "Rank hundreds of chain menu items by grams of protein per dollar or calories per dollar, with filters for price, category and chain to find real value.",
+    "guideSections": [
+      {
+        "heading": "What protein per dollar actually measures",
+        "paragraphs": [
+          "Protein per dollar is a simple ratio: grams of protein divided by the menu price. An item with thirty grams of protein that costs six dollars scores five grams per dollar. An item with twenty grams that costs eight dollars scores two point five. The higher the number, the more protein your money buys. It sounds like a gym metric, but it's really a value metric. Protein is the part of a meal that keeps you full, and it's usually the most expensive part to produce, so the ratio exposes which items are priced generously and which ones charge a lot for mostly bread, sauce and branding.",
+          "The leaderboard ranks hundreds of items across dozens of chains using baseline menu prices and standard nutrition figures. That breadth matters, because value hides in unexpected places. Grilled chicken items, egg based breakfast sandwiches, bean heavy burritos and plain burgers often score far better than premium specialty sandwiches. Meanwhile, items loaded with cheese, bacon and sauces can cost more while adding surprisingly little protein. You don't need to memorize any of this. Sort the table, scan the top rows, and you'll start to recognize the patterns that make an item a strong buy."
+        ]
+      },
+      {
+        "heading": "How to use the filters without fooling yourself",
+        "paragraphs": [
+          "Start with the full ranking to see what the best value in fast food looks like, then narrow it to your real situation. The price filter is the most useful first step. Under five dollars shows the true budget standouts, under eight covers most everyday lunches, and under twelve includes bigger entrees that still deliver strong value. Next, filter by category if you know what you're craving, or by chain if you're already near a specific restaurant. The table always shows the top fifty matches, which is plenty to find something you actually want to eat.",
+          "One warning: the very top of any value ranking tends to include small, cheap items. A two dollar item with twelve grams of protein scores six grams per dollar, but it won't fill you up by itself. That doesn't make the ranking wrong. It means you should read the protein and price columns alongside the score, and think in terms of a full meal. Two high scoring small items often beat one premium entree on both price and protein, and the table makes those combinations easy to spot once you know to look for them."
+        ]
+      },
+      {
+        "heading": "Calories per dollar, the other side of value",
+        "paragraphs": [
+          "Toggle the ranking to calories per dollar and the leaderboard tells a different story. This view answers a blunter question: where does a dollar buy the most food energy? It matters if you're feeding teenagers, fueling a physical job, stretching a tight grocery budget, or simply trying to make sure a cheap lunch actually keeps you going until dinner. Items built on potatoes, rice, beans, pasta and bread tend to climb this ranking, while salads and grilled items sink. Neither ranking is the healthy one or the unhealthy one. They measure different kinds of value.",
+          "Reading both rankings together is where the insight lives. An item that scores well on protein per dollar and reasonably on calories per dollar is a filling, efficient meal. An item that scores high on calories but low on protein will fill you up briefly and leave you hungry again soon. And an item that scores poorly on both is charging premium prices for very little food, which might still be worth it for the taste, but you should know that's what you're paying for. Value isn't the only reason to order something. It's just useful to see the trade clearly."
+        ]
+      },
+      {
+        "heading": "Why the cheapest item isn't always the best value",
+        "paragraphs": [
+          "Menu boards train us to compare sticker prices, but sticker price alone can mislead. A four dollar sandwich with ten grams of protein is worse value than a six dollar sandwich with thirty grams, even though it costs less at the register. The first leaves you hungry and likely to buy a snack an hour later, which quietly erases the savings. Protein per dollar corrects for that by asking what you received, not just what you paid. Over a month of lunches, choosing items that keep you full can cost less in total than always grabbing the cheapest thing on the board.",
+          "The same logic applies to combos. Adding fries and a drink raises the price a lot while adding almost no protein, so combo versions of a good item usually score much worse than the entree alone. If value is your goal, order the high scoring entree, skip the bundle, and add water or a cheap side only if you're still hungry. The ranking is built on individual items for exactly this reason. It shows you which core items carry the meal, so you can build around them instead of paying bundle prices by habit."
+        ]
+      },
+      {
+        "heading": "Turning the leaderboard into an actual order",
+        "paragraphs": [
+          "A practical way to use this page is to pick a price cap, sort by protein per dollar, and choose two or three items near the top that you genuinely like. That short list becomes your default order at those chains, the thing you can grab without thinking on a busy day. Rotate between a chicken option, a beef option and a breakfast option so you don't get bored. Boredom is what sends people back to expensive novelty items, so a small rotation of proven value picks beats one perfect item you'll tire of in a week.",
+          "Also pay attention to chains you had written off. Every category has a few items that punch above their price, including places known for premium pricing. Filtering by a single chain shows you the best value hiding on that menu, which is handy when the group picks the restaurant and you just want the smartest order there. You don't have to win every meal. Finding the best value option on whatever menu is in front of you is most of the game, and it takes about fifteen seconds with the filters.",
+          "Budget shoppers can use the table in reverse. Set the price filter to under five dollars, sort by protein per dollar, and look at what a truly cheap, filling meal looks like across chains. Then check the calories per dollar view at the same price to see which options will actually keep you full. The overlap between those two lists is where the best budget meals live. It's a useful exercise even if you never order the top item, because it resets your sense of what five dollars should buy you at a drive thru in 2026."
+        ]
+      },
+      {
+        "heading": "The honest limits of a value ranking",
+        "paragraphs": [
+          "Protein per dollar says nothing about sodium, fiber, saturated fat or how processed an item is. Some high scoring items are salty, and some low scoring items, like a fresh salad, bring things protein math can't capture. Treat the ranking as one lens among several, not a health grade. If you have dietary needs, check the chain nutrition information for the full picture. The goal here's narrower: when you have already decided to eat out, this table helps you get the most food for the money you were going to spend anyway.",
+          "Prices and recipes also change. Baseline prices reflect typical locations, and your store may charge more, which lowers every score a little. Limited time items come and go, and chains quietly reformulate recipes. That's why the table shows the underlying price, protein and calories for every row. If a number looks off for your local store, you can sanity check it at a glance. Even with those shifts, the broad patterns hold up well. The items at the top of this ranking have usually earned their place by a wide margin."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What counts as a good protein per dollar score?",
+        "answer": "As a rough guide, anything above four grams of protein per dollar is strong value at current menu prices, and the very best items push past six. Scores between two and four are typical for standard entrees. Below two grams per dollar, you're mostly paying for extras, branding or convenience. Use the ranking to compare items directly rather than treating any single cutoff as a rule."
+      },
+      {
+        "question": "Why do small cheap items rank so high?",
+        "answer": "The ratio rewards low prices, so a two dollar item with twelve grams of protein scores better than a nine dollar entree with forty grams, even though the entree is a full meal. Read the protein and price columns together and think in combinations. Two or three high scoring small items often make a filling meal that still beats a premium sandwich on value."
+      },
+      {
+        "question": "Is calories per dollar a measure of unhealthy food?",
+        "answer": "No. It simply measures how much food energy a dollar buys, which is useful if you need a filling meal on a tight budget or have high energy needs. Some high scoring items are fried and salty, while others are built on rice, beans and potatoes. Pair it with the protein ranking and your own judgment to decide what fits your day."
+      },
+      {
+        "question": "Do combo meals score worse than entrees alone?",
+        "answer": "Almost always. Fries and a soda add several dollars to the price while adding little or no protein, which drags the ratio down fast. If value matters, order the high scoring entree on its own and add sides only if you truly want them. You'll usually spend less, get similar protein, and avoid paying bundle prices out of habit."
+      },
+      {
+        "question": "How often do the rankings change?",
+        "answer": "Rankings shift whenever chains change prices or recipes, which happens a few times a year for most menus. Baseline prices here reflect typical locations, so your local store may differ slightly. The broad pattern is stable though. Items near the top usually lead by a wide margin, so small price changes rarely knock a genuine value standout off the leaderboard entirely."
+      }
+    ]
+  },
+  "restaurant-tip-tax-splitter": {
+    "title": "Restaurant Tip and Tax Splitter: Split the Check Fairly",
+    "summary": "Split a restaurant check with tax and tip included. Pick your state for the average combined tax rate, choose a tip, and see the exact per person total.",
+    "guideSections": [
+      {
+        "heading": "The awkward math at the end of every group meal",
+        "paragraphs": [
+          "Dinner was great. Then the check arrives, and suddenly four adults are passing a phone around, squinting at a receipt, and doing arithmetic nobody wants to do. Someone suggests splitting it evenly, someone else only had a salad, and the person who put their card down quietly wonders whether the cash and payment app transfers will actually cover the tip. This little ritual wastes more goodwill than it should. The fix is boring but effective: agree on the numbers in the open, with the tax and tip included, before anyone pays.",
+          "That's what this splitter does. Enter the subtotal from the receipt, pick your state so the tax rate fills in, choose a tip percentage, and set how many people are splitting. You get the grand total and the exact per person amount, with a breakdown showing each person's share of the food, the tax and the tip. Copy the result into the group chat and everyone sees the same numbers. No mental math, no rounding mysteries, and no one left covering a shortfall they were too polite to mention."
+        ]
+      },
+      {
+        "heading": "How state tax rates work in this calculator",
+        "paragraphs": [
+          "Sales tax on a restaurant meal is usually a blend of a state rate and local rates from your city, county or transit district. That's why two towns in the same state can tax the same dinner differently, and why a single state number is never the full story. Our table pairs each state rate with an average local rate to produce a combined estimate. California, for example, starts at seven point two five percent statewide and averages about eight point eight two percent once local taxes are included. Your receipt may show a little more or less.",
+          "A handful of states, including Oregon, Montana, New Hampshire and Delaware, have no statewide sales tax at all, which makes splitting simpler there. At the other end, combined rates in parts of Louisiana, Tennessee and Washington can approach or pass ten percent. If you know your exact local rate, or your receipt already shows the tax amount, just type the rate into the tax box and the split updates instantly. The state picker is a head start, not a straitjacket. Getting the tax right matters because it's often the piece people forget when they split a check from memory."
+        ]
+      },
+      {
+        "heading": "Pre-tax or post-tax: how to figure the tip",
+        "paragraphs": [
+          "Ask a table of friends whether the tip should be figured before or after tax and you'll start a friendly argument. The traditional etiquette answer is pre-tax: you tip on the cost of the food and service, not on the government's share. That's the default in this calculator. Plenty of people tip on the post-tax total instead, either from generosity or because it's easier, since many receipts suggest tip amounts calculated on the full amount. The difference is usually small. On a fifty dollar subtotal with nine percent tax, tipping twenty percent post-tax adds about ninety cents more than pre-tax.",
+          "What matters more than the method is that the tip actually gets covered. The most common splitting failure is everyone dividing the subtotal, adding a rough tip in their head, and collectively coming up short. Using the toggle here settles the question in one tap. Pick pre-tax or post-tax, choose fifteen, eighteen, twenty or twenty five percent, and the per person figure includes the full tip either way. If service was exceptional, bump the percentage up. If it was genuinely poor, that's a conversation for the manager, and the math still works at a lower rate."
+        ]
+      },
+      {
+        "heading": "Even splits, uneven appetites",
+        "paragraphs": [
+          "An even split is the fastest option and works well when everyone ordered roughly the same. It falls apart when one person had a steak and two cocktails while another had soup and water. In that case, run the calculator twice: once for the whole table to confirm the grand total, and then with individual subtotals for anyone whose order was far from average. The tax rate and tip percentage stay the same, so each person's share stays proportional. It takes an extra minute and prevents the quiet resentment that even splits can create over time.",
+          "Shared items complicate things in a smaller way. Appetizers for the table, a shared dessert or a bottle of wine are easiest handled by adding them to the group subtotal and splitting evenly, while personal entrees stay personal. Some groups prefer the opposite, with one person treating the table to appetizers. Either approach is fine as long as it's said out loud. The calculator supports groups from one to twelve people, which covers most tables. For a big party, remember that many restaurants add an automatic gratuity, so check the receipt before tipping twice.",
+          "Payment apps have made the transfer itself easy, but they have not solved the amount. That's why stating the per person figure out loud, with the breakdown visible, matters more than the app you use. When everyone sees the subtotal, tax and tip spelled out, nobody has to wonder whether they are subsidizing someone else or whether the server got shorted. It also protects the person who put the whole check on their card, who is otherwise left hoping the transfers add up. Clear numbers, shared once, are the difference between a smooth split and an awkward follow up text the next morning."
+        ]
+      },
+      {
+        "heading": "Tipping norms worth knowing in 2026",
+        "paragraphs": [
+          "For sit down service in the United States, fifteen percent is widely treated as the floor for adequate service, eighteen to twenty percent is the common range for good service, and twenty five percent signals that the server went well beyond expectations. Counter service is murkier. Tipping there's optional in a way table service isn't, though many people leave a dollar or two, or round up, especially at places they visit often. Delivery is its own case, where the tip should reflect distance and effort as much as the size of the order.",
+          "Whatever you choose, remember that tips are a major part of income for many servers, since tipped wages remain below the standard minimum in much of the country. That context is why rounding your share down to a tidy number can leave the table short in a way that matters. If your share comes to twenty three dollars and forty cents, sending twenty three even means someone else, or the server, absorbs the difference. Sending the exact figure from the calculator, or rounding up slightly, keeps the split clean and the tip whole."
+        ]
+      },
+      {
+        "heading": "A simple routine for the next group dinner",
+        "paragraphs": [
+          "Here's a routine that takes under a minute. When the check arrives, one person enters the subtotal, confirms the state tax rate looks right against the receipt, and asks the table for a tip percentage. Set the number of people, read out the per person total, and copy the breakdown into the group chat so everyone can send their share on the spot. Doing it at the table, while the meal is fresh, beats chasing payments the next day. Most people are happy to pay quickly when the amount is clear and visibly fair.",
+          "Keep a couple of caveats in mind. The combined tax rate is an average, so your city may run higher or lower, and some places add specific restaurant taxes on top. Automatic gratuities for large parties, service charges and kitchen appreciation fees also appear on some receipts, and those should be counted before you add a tip of your own. Adjust the inputs to match your actual receipt and the math stays honest. The goal isn't penny perfect accounting. It's a split everyone trusts, settled before the coats are on."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Should I tip on the pre-tax or post-tax amount?",
+        "answer": "Traditional etiquette says pre-tax, since you're tipping on the food and service rather than the tax. Many people tip post-tax for simplicity or generosity, and the difference is usually under a dollar on a typical check. This calculator defaults to pre-tax but lets you switch with one tap. Either choice is acceptable as long as the full tip is covered by the group."
+      },
+      {
+        "question": "How accurate is the tax rate for my state?",
+        "answer": "It's an average combined rate, blending the state rate with typical local taxes. Your city or county may charge more or less, and some areas add restaurant specific taxes. If your receipt shows the tax amount or you know your exact local rate, type it into the tax box. The state picker simply saves you from looking the rate up from scratch."
+      },
+      {
+        "question": "What if one person ordered much more than everyone else?",
+        "answer": "Run the calculator with that person's subtotal separately, using the same tax rate and tip percentage, so their share stays proportional. Shared items like appetizers can go into a group subtotal split evenly. It takes an extra minute and avoids the quiet frustration of an even split when orders were clearly uneven. Agreeing on the approach before paying keeps it friendly."
+      },
+      {
+        "question": "What tip percentage is normal for table service?",
+        "answer": "Fifteen percent is the usual floor for adequate service, eighteen to twenty percent is standard for good service, and twenty five percent is a generous thank you for exceptional care. Counter service tipping is optional and often a dollar or two. For delivery, weigh the distance and effort too, since a long trip in bad weather deserves more than a short one."
+      },
+      {
+        "question": "Why is the per person total sometimes a penny off?",
+        "answer": "Dividing a check rarely lands on exact cents for everyone. If four people each pay the rounded per person amount, the group can end up a penny or two short or over. One person covering the small difference, or everyone rounding up slightly, settles it. The important thing is that the restaurant and server receive the full grand total including the tip."
+      }
+    ]
+  }
+}

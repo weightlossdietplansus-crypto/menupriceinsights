@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import { breadcrumbSchema, guideImage, attributionFor, type Article } from '../lib/data';
+
+interface Props {
+  title: string;
+  heading: string;
+  description: string;
+  intro: string;
+  articles: Article[];
+  basePath: string;
+  crumb: string;
+}
+const { title, heading, description, intro, articles, basePath, crumb } = Astro.props;
+const schema = [breadcrumbSchema([
+  { name: 'Home', url: 'https://menupriceinsights.com/' },
+  { name: crumb, url: `https://menupriceinsights.com${basePath}` },
+])];
+---
+
+<BaseLayout title={title} description={description} schema={schema}>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 pt-10">
+    <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: crumb }]} />
+    <h1 class="text-4xl font-extrabold">{heading}</h1>
+    <p class="text-lg text-slate-600 mt-4 max-w-3xl">{intro}</p>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-10">
+      {articles.map((a) => (
+        <a href={`${basePath}${a.slug}/`} class="card overflow-hidden hover:shadow-md transition-shadow block">
+          <img src={guideImage(a.slug)} alt="" width="1200" height="675" loading="lazy" class="w-full h-44 object-cover" />
+          <div class="p-5">
+            <h2 class="font-extrabold leading-snug text-lg">{a.title}</h2>
+            <p class="text-sm text-slate-600 mt-2">{a.summary}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+    {articles.length > 0 && attributionFor(guideImage(articles[0].slug)) && (
+      <p class="text-xs text-slate-400 mt-6">Header photography via Wikimedia Commons, full credits on each article page.</p>
+    )}
+  </div>
+</BaseLayout>

@@ -1,0 +1,160 @@
+---
+import chainsData from "../../data/chains.json";
+import menuItemsData from "../../data/menuItems.json";
+
+interface Chain {
+  slug: string;
+  name: string;
+  category: string;
+}
+
+interface MenuItem {
+  id: string;
+  chainSlug: string;
+  itemName: string;
+  section: string;
+  baselinePriceUsd: number;
+  calories: number;
+  proteinGrams: number;
+  proteinPerDollar: number;
+  caloriesPerDollar: number;
+}
+
+const chains = (chainsData as Chain[])
+  .slice()
+  .sort((a, b) => a.name.localeCompare(b.name));
+const chainBySlug = new Map(chains.map((chain) => [chain.slug, chain]));
+const categories = Array.from(new Set(chains.map((chain) => chain.category))).sort((a, b) =>
+  a.localeCompare(b)
+);
+const money = (value: number) => "$" + value.toFixed(2);
+
+const clientItems = (menuItemsData as MenuItem[]).map((item) => {
+  const chain = chainBySlug.get(item.chainSlug);
+  return {
+    id: String(item.id),
+    itemName: item.itemName,
+    chainSlug: item.chainSlug,
+    chainName: chain ? chain.name : item.chainSlug,
+    category: chain ? chain.category : "Restaurant",
+    baselinePriceUsd: item.baselinePriceUsd,
+    calories: item.calories,
+    proteinGrams: item.proteinGrams,
+    proteinPerDollar: item.proteinPerDollar,
+    caloriesPerDollar: item.caloriesPerDollar,
+  };
+});
+
+const topItems = clientItems
+  .slice()
+  .sort(
+    (a, b) =>
+      (b.proteinPerDollar || 0) - (a.proteinPerDollar || 0) ||
+      (a.baselinePriceUsd || 0) - (b.baselinePriceUsd || 0)
+  )
+  .slice(0, 50);
+---
+
+<section id="protein-per-dollar-finder" class="font-body text-harbor">
+  <div class="bg-white rounded-2xl border border-cardborder shadow-sm p-5 sm:p-7">
+    <div class="flex flex-wrap items-end gap-4 mb-5">
+      <div>
+        <p class="font-heading font-semibold text-sm mb-1.5" id="pf-metric-label">Rank by</p>
+        <div class="inline-flex rounded-full border border-cardborder overflow-hidden" role="group" aria-labelledby="pf-metric-label">
+          <button type="button" data-pf-metric="protein" aria-pressed="true" class="bg-harbor text-white font-heading font-semibold text-sm px-4 py-2.5 transition-colors">Protein per $1</button>
+          <button type="button" data-pf-metric="calories" aria-pressed="false" class="bg-white text-harbor font-heading font-semibold text-sm px-4 py-2.5 transition-colors">Calories per $1</button>
+        </div>
+      </div>
+      <div>
+        <label for="pf-maxprice" class="block font-heading font-semibold text-sm mb-1.5">Max price</label>
+        <select id="pf-maxprice" data-pf-maxprice class="rounded-xl border border-cardborder bg-alabaster px-3.5 py-2.5 text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-crimson">
+          <option value="all" selected>All prices</option>
+          <option value="5">Under $5</option>
+          <option value="8">Under $8</option>
+          <option value="12">Under $12</option>
+        </select>
+      </div>
+      <div>
+        <label for="pf-category" class="block font-heading font-semibold text-sm mb-1.5">Category</label>
+        <select id="pf-category" data-pf-category class="rounded-xl border border-cardborder bg-alabaster px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-crimson">
+          <option value="all" selected>All categories</option>
+          {categories.map((category) => (
+            <option value={category}>{category}</option>
+          ))}
+        </select>
+      </div>
+      <div>
+        <label for="pf-chain" class="block font-heading font-semibold text-sm mb-1.5">Chain</label>
+        <select id="pf-chain" data-pf-chain class="rounded-xl border border-cardborder bg-alabaster px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-crimson">
+          <option value="all" selected>All chains</option>
+          {chains.map((chain) => (
+            <option value={chain.slug}>{chain.name}</option>
+          ))}
+        </select>
+      </div>
+      <div class="flex gap-3 ml-auto">
+        <button type="button" data-pf-copy class="rounded-full bg-crimson hover:bg-crimson-hover text-white font-heading font-semibold text-sm px-5 py-2.5 transition-colors">Copy Results</button>
+        <button type="button" data-pf-reset class="rounded-full border border-cardborder bg-white hover:border-harbor font-heading font-semibold text-sm px-5 py-2.5 transition-colors">Reset</button>
+      </div>
+    </div>
+
+    <p data-pf-count class="text-sm text-slate-600 mb-3">
+      Showing the top {topItems.length} of {clientItems.length.toLocaleString("en-US")} matching items, ranked by grams of protein per dollar.
+    </p>
+    <p data-pf-status class="text-sm text-value font-medium mb-3" role="status" aria-live="polite"></p>
+
+    <div class="overflow-x-auto rounded-2xl border border-cardborder">
+      <table class="w-full min-w-[760px] text-sm">
+        <thead>
+          <tr class="bg-alabaster text-left border-b border-cardborder">
+            <th scope="col" class="px-3 py-3 font-heading font-semibold text-slate-500">Rank</th>
+            <th scope="col" class="px-3 py-3 font-heading font-semibold">Item</th>
+            <th scope="col" class="px-3 py-3 font-heading font-semibold">Chain</th>
+            <th scope="col" class="px-3 py-3 font-heading font-semibold text-right">Price</th>
+            <th scope="col" class="px-3 py-3 font-heading font-semibold text-right">Protein</th>
+            <th scope="col" class="px-3 py-3 font-heading font-semibold text-right">Calories</th>
+            <th scope="col" class="px-3 py-3 text-right">
+              <button type="button" data-pf-sort="protein" class="font-heading font-semibold text-crimson hover:underline underline-offset-2">Protein per $1<span data-pf-arrow> ↓</span></button>
+            </th>
+            <th scope="col" class="px-3 py-3 text-right">
+              <button type="button" data-pf-sort="calories" class="font-heading font-semibold hover:underline underline-offset-2">Calories per $1<span data-pf-arrow></span></button>
+            </th>
+          </tr>
+        </thead>
+        <tbody data-pf-rows>
+          {topItems.length === 0 ? (
+            <tr>
+              <td colspan="8" class="px-4 py-8 text-center text-sm text-slate-500">Menu items are still loading into our database. Check back soon for the full leaderboard.</td>
+            </tr>
+          ) : (
+            topItems.map((item, index) => (
+              <tr class="border-b border-cardborder last:border-b-0 hover:bg-alabaster">
+                <td class="px-3 py-3 text-slate-500 tabular-nums">{index + 1}</td>
+                <td class="px-3 py-3">
+                  <span class="font-heading font-semibold text-harbor">{item.itemName}</span>
+                  <span class="block text-xs text-slate-500">{item.category}</span>
+                </td>
+                <td class="px-3 py-3 text-slate-600">{item.chainName}</td>
+                <td class="px-3 py-3 text-right tabular-nums">{money(item.baselinePriceUsd || 0)}</td>
+                <td class="px-3 py-3 text-right tabular-nums">{Math.round(item.proteinGrams || 0)}g</td>
+                <td class="px-3 py-3 text-right tabular-nums">{Math.round(item.calories || 0).toLocaleString("en-US")}</td>
+                <td class="px-3 py-3 text-right font-heading font-bold text-value tabular-nums">{(item.proteinPerDollar || 0).toFixed(1)}g</td>
+                <td class="px-3 py-3 text-right tabular-nums">{Math.round(item.caloriesPerDollar || 0).toLocaleString("en-US")}</td>
+              </tr>
+            ))
+          )}
+        </tbody>
+      </table>
+    </div>
+
+    <p class="text-xs text-slate-500 mt-4 leading-relaxed">
+      Protein per dollar is grams of protein divided by the baseline menu price, and calories per dollar works the same way with calories. A high score means you get a lot of food for the money, not that an item is automatically the healthiest pick. Sodium, fiber and overall balance still matter, and local prices can shuffle the order.
+    </p>
+  </div>
+  <script type="application/json" data-pf-data set:html={JSON.stringify(clientItems)}></script>
+</section>
+
+<script>
+  import { initProteinFinder } from "../../scripts/calculators/proteinFinder.ts";
+  initProteinFinder();
+</script>

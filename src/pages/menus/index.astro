@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { activeChains, money, avgMarkup, breadcrumbSchema } from '../../lib/data';
+
+const categories = [...new Set(activeChains.map((c) => c.category))];
+const schema = [breadcrumbSchema([
+  { name: 'Home', url: 'https://menupriceinsights.com/' },
+  { name: 'Chain Menus', url: 'https://menupriceinsights.com/menus/' },
+])];
+---
+
+<BaseLayout
+  title="US Chain Menus and Prices 2026 | MenuPriceInsights"
+  description="Full 2026 menus with baseline prices, calories, protein and delivery markup for major US restaurant chains, with regional price tiers."
+  schema={schema}
+>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 pt-10">
+    <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Chain Menus' }]} />
+    <h1 class="text-4xl font-extrabold">US Chain Menus and Prices</h1>
+    <p class="text-lg text-slate-600 mt-4 max-w-3xl">
+      Every chain hub below carries the full tracked menu with baseline prices, calories, protein and
+      protein per dollar, plus a regional tier selector and a delivery channel toggle so you can see what
+      your order really costs where you live. Prices are US national baseline estimates for 2026 and vary
+      by state, city and franchise operator.
+    </p>
+    {categories.map((cat) => (
+      <section class="mt-12">
+        <h2 class="text-2xl font-extrabold">{cat}</h2>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-5">
+          {activeChains.filter((c) => c.category === cat).map((c) => (
+            <a href={`/menus/${c.slug}-menu-prices/`} class="card p-5 hover:shadow-md transition-shadow block">
+              <h3 class="font-extrabold text-lg">{c.name}</h3>
+              <div class="flex gap-6 mt-3 num">
+                <div>
+                  <p class="text-xs text-slate-500 font-semibold">Typical combo</p>
+                  <p class="font-heading font-extrabold text-harbor text-xl">{money(c.avgComboPriceUsd)}</p>
+                </div>
+                <div>
+                  <p class="text-xs text-slate-500 font-semibold">Avg delivery markup</p>
+                  <p class="font-heading font-extrabold text-amberwarm text-xl">{avgMarkup(c).toFixed(0)}%</p>
+                </div>
+              </div>
+              <p class="text-sm text-slate-600 mt-3">{c.topValueDealSummary}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
+</BaseLayout>

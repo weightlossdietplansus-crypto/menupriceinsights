@@ -1,0 +1,62 @@
+---
+import TrustPage from '../components/TrustPage.astro';
+import InflationChart from '../components/InflationChart.astro';
+---
+
+<TrustPage
+  title="Methodology | How We Track Menu Prices and Delivery Markup"
+  heading="Methodology"
+  description="How MenuPriceInsights estimates US baseline menu prices, regional tiers, nutrition value and DoorDash vs Uber Eats delivery markup."
+  slug="methodology"
+>
+  <p>
+    Good comparisons need a consistent ruler. This page explains exactly how our numbers are built, where
+    they come from and where they can mislead, so you can judge every ranking and calculator result for
+    yourself.
+  </p>
+  <h2>Baseline menu prices</h2>
+  <p>
+    Each tracked item carries a US national baseline price for 2026. Baselines are estimated from chain
+    menu boards, chain app pickup prices and franchise menu tracking across multiple regions, then
+    centered on the middle of the observed range. They are estimates, not quotes. Franchise operators set
+    many of their own prices, airports and stadiums run far above baseline, and limited time pricing can
+    move a single item overnight. Always confirm the price in the chain app for your store before ordering.
+  </p>
+  <h2>Regional price tiers</h2>
+  <p>
+    Chain pages include a regional tier selector with four settings. The national baseline is 1.00x.
+    High cost coastal states (California, New York, Washington and Massachusetts) apply a 12 percent
+    uplift, the Midwest applies a 3 percent reduction, and the South and Sunbelt apply a 4 percent
+    reduction. These tiers reflect broad regional patterns in franchise menu tracking and BLS regional
+    price data. They are planning estimates, not a substitute for your local menu board.
+  </p>
+  <h2>Nutrition and value scores</h2>
+  <p>
+    Calories and protein grams come from chains' published nutrition information for standard builds,
+    rounded to sensible whole numbers. Protein per dollar divides protein grams by baseline price, and
+    calories per dollar does the same for energy. Both scores move when you switch regional tier or order
+    channel, because the denominator changes while the food stays the same.
+  </p>
+  <h2>Delivery markup sampling</h2>
+  <p>
+    Delivery markup is the percentage difference between a chain's menu prices inside DoorDash or Uber
+    Eats and its counter or app pickup prices for comparable items. We sample headline items per chain
+    and average the gap. Markup varies by city, store and promotion, so treat our percentages as typical
+    values rather than guarantees. Calculator fee assumptions are stated on the calculator page itself:
+    service fees, delivery fees by distance, tax and tip are itemized so you can adjust them.
+  </p>
+  <h2>Benchmarks</h2>
+  <p>
+    Inflation context is benchmarked against USDA Economic Research Service food price outlook material
+    and the Bureau of Labor Statistics food away from home index. Where our tracked combo averages and
+    the official indexes disagree, we say so in the relevant study rather than smoothing over the gap.
+  </p>
+  <InflationChart />
+  <h2>Updates and corrections</h2>
+  <p>
+    Menus change constantly. We refresh baselines as chains publish new menus and as markup sampling is
+    repeated, and each article carries a modified date in its structured data. Spotted a price that looks
+    wrong for your area? That is expected at the edges, but tell us through the
+    <a href="/contact/"> contact page</a> and we will check the baseline.
+  </p>
+</TrustPage>
